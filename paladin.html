@@ -3613,7 +3613,7 @@ function refBlocks(ch, bl){
     if(k==='links') return '<ul>'+b[1].map(l=>'<li><a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>').join('')+'</ul>';
     return ''; }).join('');
 }
-const TAL_LV=(()=>{ const m={}, have={}; TALENTS.forEach(([a,z,name,what])=>{ const mm=name.match(/^(.*?) (\d+)\/(\d+)(.*)$/); for(let l=a;l<=z;l++){ if(mm){ have[mm[1]]=(have[mm[1]]||0)+1; m[l]={t:mm[1]+' '+have[mm[1]]+'/'+mm[3]+mm[4], w:what}; } else m[l]={t:name, w:what}; } }); return m; })();
+const TAL_LV=(()=>{ const m={}, have={}; TALENTS.forEach(([a,z,name,what,from])=>{ const mm=name.match(/^(.*?) (\d+)\/(\d+)(.*)$/); if(mm&&from!=null) have[mm[1]]=from; for(let l=a;l<=z;l++){ if(mm){ have[mm[1]]=(have[mm[1]]||0)+1; m[l]={t:mm[1]+' '+have[mm[1]]+'/'+mm[3]+mm[4], w:what}; } else m[l]={t:name, w:what}; } }); return m; })();
 function levelItems(st){ const out=[];
   for(let l=st.range[0]; l<=st.range[1]; l++){
     if(TAL_LV[l]) out.push({lv:l,kind:'tal',key:st.id+'#tal'+l,text:'**Talent:** '+TAL_LV[l].t+'. '+TAL_LV[l].w+'.'});

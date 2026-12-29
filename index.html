@@ -288,26 +288,125 @@ let level = store.get('sfw2.level',1);
 /* ===== shared data: these feed every stage automatically ===== */
 // [from, to, talent, what it does]
 const TALENTS = [
- [10,14,"Cruelty 5/5","+5% crit"],
- [15,19,"Unbridled Wrath 5/5","Chance for extra Rage when you hit"],
- [20,22,"Furious Precision 3/3","+10% off-hand hit. Take it the moment you dual wield"],
- [23,27,"Enrage 5/5","10% more damage for 12 sec after you get hit"],
- [28,28,"Reckless Swings","New: your next 4 swings give 5 extra Rage each. 15 sec cooldown"],
- [29,29,"Blood Craze 1/3","Self-healing, and opens the next row"],
- [30,30,"Death Wish","Your big damage cooldown"],
- [31,32,"Improved Berserker Rage 2/2","Berserker Rage gives 10 Rage and breaks slows"],
- [33,34,"Blood Craze 3/3","More self-healing, unlocks Gore Drinker"],
- [35,36,"Improved Whirlwind 2/2","Whirlwind every 8 sec and 30% harder on the closest enemy"],
- [37,39,"Flurry 3/3","30% faster swings after a crit"],
- [40,40,"Bloodthirst","Your main attack from here on"],
- [41,42,"Gore Drinker 2/2","Your Rage cooldowns make your next swings heal you"],
- [43,47,"Dual Wield Specialization 5/5","+25% off-hand damage and 50% more off-hand Rage"],
- [48,49,"Deflection 2/5 (Arms)","Parry, and opens the Arms tree"],
- [50,52,"Improved Rend 3/3 (Arms)","Stronger Rend"],
- [53,55,"Improved Tactical Mastery 3/3 (Arms)","Keep 25 Rage when you swap stance"],
- [56,57,"Improved Overpower 2/2 (Arms)","+50% crit chance on Overpower"],
- [58,58,"Anger Management (Arms)","Slow passive Rage"],
- [59,60,"Deep Wounds 2/3 (Arms)","Bleed on crits"]
+ [
+  10,
+  14,
+  "Cruelty 5/5",
+  "+5% crit"
+ ],
+ [
+  15,
+  19,
+  "Unbridled Wrath 5/5",
+  "Chance for extra Rage when you hit"
+ ],
+ [
+  20,
+  22,
+  "Furious Precision 3/3",
+  "+10% off-hand hit. Take it the moment you dual wield"
+ ],
+ [
+  23,
+  27,
+  "Enrage 5/5",
+  "10% more damage for 12 sec after you get hit"
+ ],
+ [
+  28,
+  28,
+  "Reckless Swings",
+  "New: your next 4 swings give 5 extra Rage each. 15 sec cooldown"
+ ],
+ [
+  29,
+  29,
+  "Blood Craze 1/3",
+  "Self-healing, and opens the next row"
+ ],
+ [
+  30,
+  30,
+  "Death Wish",
+  "Your big damage cooldown"
+ ],
+ [
+  31,
+  32,
+  "Improved Berserker Rage 2/2",
+  "Berserker Rage gives 10 Rage and breaks slows"
+ ],
+ [
+  33,
+  34,
+  "Blood Craze 3/3",
+  "More self-healing, unlocks Gore Drinker"
+ ],
+ [
+  35,
+  36,
+  "Improved Whirlwind 2/2",
+  "Whirlwind every 8 sec and 30% harder on the closest enemy"
+ ],
+ [
+  37,
+  39,
+  "Flurry 3/3",
+  "30% faster swings after a crit"
+ ],
+ [
+  40,
+  40,
+  "Bloodthirst",
+  "Your main attack from here on"
+ ],
+ [
+  41,
+  41,
+  "Gore Drinker 1/2",
+  "Your Rage cooldowns make your next swings heal you"
+ ],
+ [
+  42,
+  42,
+  "Respec to Protection (33 points)",
+  "At a Warrior trainer: unlearn talents, then spend all 33 points with the build in Playing Protection (Look up)"
+ ],
+ [
+  43,
+  43,
+  "Improved Rend 3/3 (Arms)",
+  "Stronger Rend",
+  2
+ ],
+ [
+  44,
+  48,
+  "Deflection 5/5 (Arms)",
+  "+5% parry, and parries give Rage",
+  0
+ ],
+ [
+  49,
+  53,
+  "Cruelty 5/5 (Fury)",
+  "+5% crit",
+  0
+ ],
+ [
+  54,
+  55,
+  "Improved Charge 2/2 (Arms)",
+  "More Rage from Charge",
+  0
+ ],
+ [
+  56,
+  60,
+  "Unbridled Wrath 5/5 (Fury)",
+  "Chance for extra Rage when you hit",
+  0
+ ]
 ];
 // [level, ability, note]
 const TRAIN = [
@@ -622,7 +721,7 @@ const MILESTONES = {
   [
    "Take **Death Wish**.",
    "Do the **Berserker Stance** class quest (The Islander, Fray Island).",
-   "Fight in Berserker Stance from now and read the new **Fight** tab.",
+   "Use Berserker Stance only in fights you will win easily: it makes you take more damage (Kargoz). If you keep dying, stay in Battle Stance.",
    "Keep training every rank of Rend."
   ],
   []
@@ -678,16 +777,33 @@ const MILESTONES = {
   "You’re level 40: the big one",
   "More changes at once than any other level.",
   [
-   "Take **Bloodthirst**. Your rotation changes, so read the Fight tab.",
+   "Take **Bloodthirst** (it goes at 42 when you switch to Protection).",
    "Train **plate armour**.",
-   "Learn **riding** and buy your **mount** (about 120 gold) from Genn Fairweather on Zephras Isle.",
-   "Turn on **dual spec** and build **Protection**.",
-   "Re-read the Protection part of Dungeons and raids."
+   "Learn **riding** and buy your **mount** when you can afford it.",
+   "Buy a **shield** and a one-hander for Protection at 42.",
+   "Dual spec can wait: Protection does questing and tanking."
   ],
   [
    [
     "Dungeons and raids",
     "groups"
+   ]
+  ]
+ ],
+ "42": [
+  "You’re level 42: switch to Protection",
+  "Icy Veins and Timesaver both rate Protection as the best Warrior levelling spec in Forever.",
+  [
+   "Unlearn your talents at a Warrior trainer (Undercity or Orgrimmar).",
+   "Spend all 33 points with the build in **Playing Protection**.",
+   "Equip a **one-hander and shield**, and stay in **Defensive Stance**.",
+   "Bind the Prot bar column (First login setup).",
+   "Read **Playing Protection** before your next quest."
+  ],
+  [
+   [
+    "Playing Protection",
+    "prot"
    ]
   ]
  ],
@@ -781,7 +897,7 @@ const MILESTONES = {
  ]
 };
 // What to chase right now: [from, to, text]
-const CHASE = [[1, 9, "Any weapon with higher DPS than yours. Keep a **sharpening stone** on it."], [10, 15, "**Hammer of Orgrimmar** (Hidden Enemies, Ragefire Chasm). Use a **one-hander and shield** until 20."], [16, 20, "**Hammer of Orgrimmar** from Ragefire Chasm. Start the **Brutal Hauberk** chain at 20."], [21, 27, "**Wingblade** (Wailing Caverns quest), then **Shadowfang Keep** drops. Two weapons now, fast one in the off-hand."], [28, 30, "**Outlaw Sabre** (Baron Aquanis, Blackfathom Deeps). Finish the **Brutal Hauberk**."], [31, 33, "**Pronged Reaver** (Razorfen Kraul). Mail with Strength and Agility."], [34, 39, "**Sword of Omen** (Into The Scarlet Monastery) and a lucky **Ravager** from Herod. Save **120 gold** for riding."], [40, 47, "**Plate** with Strength and Agility, and the **Officer’s** set if you craft it. Keep a shield for Protection."], [48, 49, "**Zul’Farrak swords**, then **Thrash Blade** (Maraudon, Corruption of Earth and Seed): top priority."], [50, 59, "**Hit** on gear, toward 8%. **Linken’s Sword of Mastery** (Un’Goro) and Blackrock Depths drops."], [60, 60, "Pre-raid gear from Blackrock Spire, Stratholme, Scholomance and Dire Maul. Ask Claude for the latest best-in-slot list."]];
+const CHASE = [[1,9,"Any weapon with higher DPS than yours. Keep a **sharpening stone** on it."],[10,15,"**Hammer of Orgrimmar** (Hidden Enemies, Ragefire Chasm). Use a **one-hander and shield** until 20."],[16,20,"**Hammer of Orgrimmar** from Ragefire Chasm. Start the **Brutal Hauberk** chain at 20."],[21,27,"**Wingblade** (Wailing Caverns quest), then **Shadowfang Keep** drops. Two weapons now, fast one in the off-hand."],[28,30,"**Outlaw Sabre** (Baron Aquanis, Blackfathom Deeps). Finish the **Brutal Hauberk**."],[31,33,"**Pronged Reaver** (Razorfen Kraul). Mail with Strength and Agility."],[34,39,"**Sword of Omen** (Into The Scarlet Monastery) and a lucky **Ravager** from Herod. Save **120 gold** for riding."],[40,41,"**Plate** with Strength and Stamina. Buy a cheap **shield** with Stamina from the Auction House (2 to 3 gold) for Protection at 42."],[42,47,"**Aegis of the Scarlet Commander** (High Inquisitor Whitemane, Scarlet Monastery Cathedral) and **Sword of Omen** (quest: Into The Scarlet Monastery). Stamina and armour first."],[48,49,"**Putridus Wall** shield from 45 (Lord Vyletongue, Maraudon). **Mugg’s Jabber** (Overlord Mugg, Krol’dok Stronghold). **Thrash Blade** (Maraudon) is still a great one-hander."],[50,59,"**Stoneshell Guard** shield (Lord Roccor, Blackrock Depths). **Might of Hakkar** (Shade of Hakkar, Sunken Temple). **Hit** on gear, toward 8%."],[60,60,"Pre-raid gear from Blackrock Spire, Stratholme, Scholomance and Dire Maul. Ask Claude for the latest best-in-slot list."]];
 // [name, min, max, zone, why go]
 const DUNGEONS = [
  ['Ragefire Chasm',13,18,'Orgrimmar','Hidden Enemies quest chain for Hammer of Orgrimmar'],
@@ -835,6 +951,7 @@ const BIND = {
  "36": "Whirlwind on **R2 + ○**. Move Thunder Clap to **L2 + R2 + down**",
  "38": "Pummel on **R2 + left**",
  "40": "Bloodthirst on **R2 + △**. Move Rend to **L2 + R2 + up**. Mount on **D-pad down** (Hearthstone goes back in your bags). Then switch to Protection and bind its bars (First login setup, step 5)",
+ "42": "After the respec your bars are empty of Fury talents. Bind the **Prot** column of the bar table in First login setup over your old buttons. Two changes to that column: keep **Rend** on **L2 + R2 + up**, and put **Concussion Blow** on **L2 + R2 + right** (Disarm stays in the spellbook)",
  "50": "Recklessness on **L2 + R2 + right**. Intimidating Shout comes off the bar"
 };
 const STAGES = [
@@ -1354,7 +1471,7 @@ const STAGES = [
    ],
    [
     30,
-    "Fight in **Berserker Stance** from now on, unless you need to survive.",
+    "Use **Berserker Stance** only for fights you will win easily. It makes you take more damage (Kargoz). Battle Stance if fights go badly.",
     "d04"
    ],
    [
@@ -1484,7 +1601,7 @@ const STAGES = [
   ],
   "t": "Levels 40 to 49",
   "s": "Bloodthirst, plate, mount, dual spec",
-  "goal": "Your biggest milestone: Bloodthirst, plate armour, your mount and dual spec all arrive at 40.",
+  "goal": "Switch to Protection at 42, then level and tank in Scarlet Monastery and beyond.",
   "zones": [
    "40-41: Stranglethorn Vale",
    "41: Swamp of Sorrows",
@@ -1515,7 +1632,7 @@ const STAGES = [
    ],
    [
     40,
-    "Turn on **dual spec**. Build **Protection** as spec 2 (Icy Veins Protection talents). Keep a one-hander and shield in your bags.",
+    "Skip **dual spec** for now: Protection does questing and tanking. Buy it later for Fury if you want to queue as damage.",
     "d04"
    ],
    [
@@ -1540,17 +1657,17 @@ const STAGES = [
    ],
    [
     40,
-    "Build the **Protection** spec in this priority (Icy Veins levelling build): Shield Specialization 5/5, Improved Revenge 3/3, Master of Defense 2/2, Last Stand, Defiance, Vanguard, Focused Rage 3/3, Concussion Blow, **Shield Slam**. Use the Icy Veins talent calculator to place the leftover points.",
+    "At 42, **respec to Protection** with the build in **Playing Protection** (Timesaver levelling order, Icy Veins agrees on the core).",
     "d09"
    ],
    [
     40,
-    "From now on, train every rank of **Thunder Clap**, **Revenge** and **Shield Slam** for your tank spec.",
+    "From now on, train every rank of **Thunder Clap**, **Revenge**, **Shield Slam**, **Shield Block** and **Sunder Armor**.",
     "d10"
    ],
    [
     40,
-    "Once Bloodthirst is in, use **Sunder Armor** only on elites and bosses.",
+    "Use **Sunder Armor** when Revenge and Shield Slam are both on cooldown.",
     "d11"
    ],
    [
@@ -1593,44 +1710,61 @@ const STAGES = [
   ],
   "rotation": [
    [
-    "ol",
-    [
-     "Keep Battle Shout up.",
-     "Charge in.",
-     "**Bloodthirst and Whirlwind on cooldown.** Icy Veins puts Whirlwind first, Wowhead puts Bloodthirst first. The real rule: never let either sit ready.",
-     "Victory Rush when up.",
-     "Bloodrage or Berserker Rage when Gore Drinker is not active, so its healing keeps ticking (Wowhead).",
-     "Overpower after a dodge if the swap is cheap.",
-     "Heroic Strike or Cleave only with lots of spare Rage."
-    ]
-   ],
-   [
     "h",
-    "Protection (spec 2), Icy Veins"
+    "Protection: one enemy (Icy Veins, Timesaver)"
    ],
    [
     "ol",
     [
      "Battle Shout up, Bloodrage between pulls.",
-     "Charge (Vanguard lets you do it in Defensive Stance).",
-     "Demoralizing Shout early.",
-     "**Shield Slam**, but Revenge first if Rage is low.",
-     "**Revenge** whenever it lights up.",
-     "**Shield Block** against melee enemies (not casters).",
-     "Thunder Clap on cooldown on packs. It hits only 4, so watch the rest.",
-     "Sunder up to 5 times on bosses, Rend only if it will live.",
-     "Heroic Strike, or Cleave on 2+, only with lots of spare Rage."
+     "Charge in. Vanguard lets you do it in **Defensive Stance**.",
+     "**Shield Block** against melee enemies.",
+     "**Revenge** whenever it lights up. It comes before Shield Slam (Icy Veins).",
+     "**Shield Slam** when Revenge is down.",
+     "**Rend** if the enemy will live long enough.",
+     "**Victory Rush** when you are missing health.",
+     "**Heroic Strike** only above 30 Rage (Timesaver)."
+    ]
+   ],
+   [
+    "h",
+    "Protection: a group"
+   ],
+   [
+    "ol",
+    [
+     "Pull, then stand still so they all reach you.",
+     "**Thunder Clap** as they arrive, then on cooldown. It hits up to 4.",
+     "**Demoralizing Shout** early.",
+     "**Revenge**, then **Shield Slam** on the enemy you kill first.",
+     "**Sunder Armor** on others when both are on cooldown.",
+     "**Cleave** with spare Rage."
     ]
    ],
    [
     "p",
-    "Tab between enemies with Shield Slam and Revenge to spread threat. Taunt anything that runs to your healer."
+    "Start with 2 or 3 enemies and add more as it feels easy. Shield Wall if a pull goes wrong."
+   ],
+   [
+    "details",
+    "Fury (if you go back to it)",
+    [
+     "Step"
+    ],
+    [
+     [
+      "Bloodthirst and Whirlwind on cooldown, Victory Rush when up, Heroic Strike or Cleave with spare Rage."
+     ],
+     [
+      "Berserker Stance raises damage taken: Battle Stance if you are struggling (Kargoz)."
+     ]
+    ]
    ]
   ],
   "tips": [
-   "Bloodthirst also gives 10% movement speed for 10 seconds, handy between pulls (Kargoz).",
-   "Tank a few dungeons as Protection: you will find groups much faster.",
-   "Keep enough Rage for an interrupt in dungeons."
+   "Kill casters first, or pull them round a corner: they never hit you, so they give no Rage.",
+   "Use defensive buttons before you are in danger, not after (Kargoz).",
+   "Bandage between pulls and keep a healing potion on D-pad up."
   ]
  },
  {
@@ -1725,7 +1859,7 @@ const STAGES = [
   "rotation": [
    [
     "p",
-    "Same as 40 to 49, plus Recklessness and Death Wish together on bosses."
+    "Same as 40 to 49. Keep stacking Stamina and armour, and get **Hit** toward 8% for dungeons."
    ]
   ],
   "tips": [
@@ -1835,8 +1969,6 @@ const STAGES = [
   ]
  }
 ];
-
-/* ===== reference chapters ===== */
 const REF = [
  {
   "id": "before",
@@ -2658,6 +2790,212 @@ const REF = [
   ],
   "when": "Once, in the first hour. Re-read if Rage feels hard",
   "whenShort": "First hour"
+ },
+ {
+  "id": "prot",
+  "t": "Playing Protection",
+  "s": "Solo questing and tanking with a shield",
+  "when": "At 42 when you respec, and whenever you keep dying",
+  "b": [
+   [
+    "p",
+    "In Forever, Protection is the fastest and safest way to level a Warrior. Being hit gives you Rage, so a group of enemies fuels you instead of killing you."
+   ],
+   [
+    "h",
+    "Your build at 42 (33 points)"
+   ],
+   [
+    "table",
+    [
+     "Talent",
+     "Points"
+    ],
+    [
+     [
+      "Shield Specialization",
+      "5/5"
+     ],
+     [
+      "Improved Revenge",
+      "3/3"
+     ],
+     [
+      "Improved Thunder Clap",
+      "3/3"
+     ],
+     [
+      "Master of Defense",
+      "2/2"
+     ],
+     [
+      "Last Stand",
+      "1/1"
+     ],
+     [
+      "Improved Bloodrage",
+      "2/2"
+     ],
+     [
+      "Vanguard",
+      "1/1"
+     ],
+     [
+      "Anticipation",
+      "4/5"
+     ],
+     [
+      "Concussion Blow",
+      "1/1"
+     ],
+     [
+      "Focused Rage",
+      "3/3"
+     ],
+     [
+      "Bastion",
+      "5/5"
+     ],
+     [
+      "Shield Slam",
+      "1/1"
+     ],
+     [
+      "Improved Rend (Arms)",
+      "2/3"
+     ]
+    ]
+   ],
+   [
+    "note",
+    "Timesaver’s levelling order. Icy Veins agrees on the core and offers Defiance in place of Improved Bloodrage. After 42 your level guide gives one point at a time, ending 10/10/31 at 60."
+   ],
+   [
+    "check",
+    "prot",
+    [
+     [
+      "Talents unlearned at a Warrior trainer and the build above spent",
+      "prot-01"
+     ],
+     [
+      "One-hander and shield equipped",
+      "prot-02"
+     ],
+     [
+      "Defensive Stance on",
+      "prot-03"
+     ],
+     [
+      "Prot bar column bound (First login setup)",
+      "prot-04"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Stances"
+   ],
+   [
+    "ul",
+    [
+     "**Defensive Stance** for almost everything (Icy Veins).",
+     "Battle Stance only for Hamstring, Retaliation or Mocking Blow.",
+     "Berserker Stance only for Intercept or Berserker Rage, then back to Defensive.",
+     "Switching stance throws away Rage, except the 10 kept by Tactical Mastery."
+    ]
+   ],
+   [
+    "h",
+    "One enemy"
+   ],
+   [
+    "ol",
+    [
+     "Charge, then Battle Shout and Demoralizing Shout (Timesaver).",
+     "Shield Block, Revenge, then Shield Slam.",
+     "Rend if it will live long enough.",
+     "Heroic Strike only above 30 Rage.",
+     "Victory Rush after the kill."
+    ]
+   ],
+   [
+    "h",
+    "Several enemies"
+   ],
+   [
+    "ol",
+    [
+     "Pull them together and let them come to you.",
+     "Thunder Clap, then Demoralizing Shout.",
+     "Revenge and Shield Slam on the one you kill first.",
+     "Sunder Armor the rest when both are on cooldown, Cleave with spare Rage.",
+     "Victory Rush after each kill."
+    ]
+   ],
+   [
+    "p",
+    "Start with 2 or 3 green or low-yellow enemies and add more once it feels easy. No guide gives a number."
+   ],
+   [
+    "h",
+    "When it goes wrong"
+   ],
+   [
+    "ul",
+    [
+     "**Shield Wall**: 60% less damage for 12 seconds, 15 minute cooldown.",
+     "**Last Stand**: extra health for a short time.",
+     "**Intimidating Shout** from the spellbook to scatter a group and run.",
+     "Use your defensive buttons early, before you are low (Kargoz)."
+    ]
+   ],
+   [
+    "warn",
+    "**Casters are your weak spot.** They never hit you, so you get no Rage from them. Pull them round a corner so they have to come to you, or Shield Bash their casts. Kill them first."
+   ],
+   [
+    "h",
+    "Stats while levelling (Timesaver)"
+   ],
+   [
+    "p",
+    "Weapon, then Strength, Stamina, the best armour you can wear, and Agility."
+   ],
+   [
+    "h",
+    "Shields to chase"
+   ],
+   [
+    "table",
+    [
+     "Level",
+     "Shield",
+     "Where"
+    ],
+    [
+     [
+      "40-48",
+      "Aegis of the Scarlet Commander",
+      "High Inquisitor Whitemane, Scarlet Monastery Cathedral"
+     ],
+     [
+      "45",
+      "Putridus Wall",
+      "Lord Vyletongue, Maraudon"
+     ],
+     [
+      "49-55",
+      "Stoneshell Guard",
+      "Lord Roccor, Blackrock Depths"
+     ]
+    ]
+   ],
+   [
+    "note",
+    "Shields from RankedBoost’s levelling gear list. Until Aegis drops, any Auction House shield with Stamina at about level 40 for 2 to 3 gold is fine."
+   ]
+  ]
  },
  {
   "id": "glossary",
@@ -3751,6 +4089,26 @@ const REF = [
      [
       "Kargoz: Warrior levelling video, 4 November (YouTube)",
       "https://www.youtube.com/@Kargoz"
+     ],
+     [
+      "Timesaver: Protection Warrior (levelling talent order, rotation)",
+      "https://timesaver.gg/guides/wow-forever/warrior/protection"
+     ],
+     [
+      "Icy Veins: Protection Warrior levelling",
+      "https://www.icy-veins.com/wow-forever/protection-warrior-leveling"
+     ],
+     [
+      "Kargoz: Protection Warrior levelling",
+      "https://mobalytics.gg/wow-forever/profile/kargoz/classes/1-60-protection-warrior-leveling-guide-weapons-talents-rotation-macros"
+     ],
+     [
+      "Kargoz: Fury Warrior levelling (Berserker Stance damage taken)",
+      "https://mobalytics.gg/wow-forever/profile/kargoz/classes/1-60-fury-warrior-leveling-guide-weapons-talents-rotation-tips"
+     ],
+     [
+      "RankedBoost: Warrior levelling gear (shields)",
+      "https://rankedboost.com/world-of-warcraft/forever/leveling-gear/warrior/"
      ]
     ]
    ],
@@ -3819,7 +4177,7 @@ function refBlocks(ch, bl){
     if(k==='links') return '<ul>'+b[1].map(l=>'<li><a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>').join('')+'</ul>';
     return ''; }).join('');
 }
-const TAL_LV=(()=>{ const m={}, have={}; TALENTS.forEach(([a,z,name,what])=>{ const mm=name.match(/^(.*?) (\d+)\/(\d+)(.*)$/); for(let l=a;l<=z;l++){ if(mm){ have[mm[1]]=(have[mm[1]]||0)+1; m[l]={t:mm[1]+' '+have[mm[1]]+'/'+mm[3]+mm[4], w:what}; } else m[l]={t:name, w:what}; } }); return m; })();
+const TAL_LV=(()=>{ const m={}, have={}; TALENTS.forEach(([a,z,name,what,from])=>{ const mm=name.match(/^(.*?) (\d+)\/(\d+)(.*)$/); if(mm&&from!=null) have[mm[1]]=from; for(let l=a;l<=z;l++){ if(mm){ have[mm[1]]=(have[mm[1]]||0)+1; m[l]={t:mm[1]+' '+have[mm[1]]+'/'+mm[3]+mm[4], w:what}; } else m[l]={t:name, w:what}; } }); return m; })();
 function levelItems(st){ const out=[];
   for(let l=st.range[0]; l<=st.range[1]; l++){
     if(TAL_LV[l]) out.push({lv:l,kind:'tal',key:st.id+'#tal'+l,text:'**Talent:** '+TAL_LV[l].t+'. '+TAL_LV[l].w+'.'});
@@ -4002,13 +4360,13 @@ const FOLLOW=[
  [/The Skybreaker Bulwark/,'Defensive Stance unlocked','Bind **Defensive Stance** to L2 + R2 + ○. Leave Taunt and Sunder Armor off until you tank at 40. You still fight in **Battle Stance** for now.'],
  [/^Trainer: Dual Wield/,'Two weapons from now','Equip **two one-handers**, ideally a fast one in your off-hand. Spend this level’s point on **Furious Precision**. Expect misses at first. Bind **Victory Rush** to R2 + down.'],
  [/Reckless Swings/,'New button: Reckless Swings','Bind **Reckless Swings** to L2 + ✕. Press it when Rage is low and you have health to spare.'],
- [/The Islander/,'Berserker Stance unlocked','Fight in **Berserker Stance** from now. Put **Berserker Rage** and **Intercept** on your bars, and read the **Fight** tab for Levels 30 to 39: your rotation changes.'],
+ [/The Islander/,'Berserker Stance unlocked','Use **Berserker Stance** only in fights you will win easily: it makes you take more damage. Put **Berserker Rage** and **Intercept** on your bars, and read the **Fight** tab for Levels 30 to 39: your rotation changes.'],
  [/^Trainer: Whirlwind/,'Whirlwind','Bind **Whirlwind** to R2 + ○ and move Thunder Clap to L2 + R2 + down. Use it **on cooldown**, even against one enemy. It needs Berserker Stance.'],
  [/^Trainer: Pummel/,'Interrupt','Bind **Pummel** to R2 + left. Use it on enemy spellcasts, especially heals.'],
- [/^Talent: Bloodthirst/,'Big day: level 40','Rotation changes: **Bloodthirst and Whirlwind on cooldown**. Read the **Fight** tab for Levels 40 to 49. Also due now: plate armour, riding and your Protection spec.'],
+ [/^Talent: Bloodthirst/,'Big day: level 40','Train plate armour and save for riding. Buy a cheap shield now: at **42** you switch to **Protection**.'],
  [/Apprentice Riding/,'Mount up','Put your mount on a spare button (the unbound D-pad works) and ride everywhere you are not fighting.'],
- [/Turn on \*\*dual spec|Turn on dual spec/,'Protection spec ready','Keep a one-hander and shield in your bags. Re-read **Dungeons and raids** in Look up before your first tank run.'],
- [/Scarlet Monastery: not in/,'Did Ravager drop?','If **Ravager** dropped from Herod, Kargoz says respec **Arms** for a while: it cleaves dungeons hard. If not, carry on as Fury.'],
+ [/^Talent: Respec to Protection/,'Switch to Protection','Unlearn talents at a Warrior trainer, spend the 33 points from **Playing Protection**, equip a shield, and stay in **Defensive Stance**.'],
+ [/Scarlet Monastery: not in/,'Did Ravager drop?','If **Ravager** dropped from Herod, keep it for a damage spec later. Kargoz rates it highly for Arms. You stay **Protection** for levelling.'],
  [/Maraudon/,'Thrash Blade','If you got **Thrash Blade**, put it in your **main hand** if its DPS is higher. Its extra-attack chance is excellent for Fury.'],
  [/Legacy point/,'Spend your Legacy point','Press **Y**. Take **Thrill of Adventure** if you play a lot, or **Well Rested** if you play in short sessions (Wowhead).'],
  [/Professions: \*\*Journeyman|Professions: Journeyman/,'Professions','Train each profession’s new rank **before** you hit its cap, or crafts at the cap are wasted. Routes are in **Professions step by step**.'],
