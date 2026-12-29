@@ -410,24 +410,96 @@ const TALENTS = [
 ];
 // [level, ability, note]
 const TRAIN = [
- [1,"Battle Shout","Keep it up always. New ranks at 12, 22, 32, 42, 52"],
- [4,"Charge, Rend","Train every rank of Rend: all three guides now list it as a must-train"],
- [6,"Thunder Clap","Slows a group of enemies. Fury can skip ranks 3 to 6 (Wowhead), but train them from 40 if you tank: Protection uses it on every pack"],
- [8,"Hamstring","Slows one enemy"],
- [10,"Defensive Stance quest: Taunt, Sunder Armor","Sunder ranks at 22, 34, 46, 58"],
- [12,"Overpower, Shield Bash","Overpower lights up after an enemy dodges"],
- [14,"Demoralizing Shout, Tactical Mastery","Demo Shout ranks at 24, 34, 44, 54"],
- [16,"Shield Block",""],
- [18,"Disarm",""],
- [20,"Dual Wield, Victory Rush, Retaliation, Cleave","Cleave ranks at 30, 40, 50, 60"],
- [22,"Intimidating Shout","Fears enemies around you"],
- [26,"Challenging Shout",""],
- [28,"Shield Wall","Big damage reduction"],
- [30,"Berserker Stance quest: Berserker Rage, Intercept, Slam","Slam is not worth training for Fury (Wowhead). Mocking Blow: rank 1 is enough"],
- [36,"Whirlwind","Needs Berserker Stance. With Improved Whirlwind it is ready every 8 sec"],
- [38,"Pummel","Interrupt in Berserker Stance"],
- [40,"Plate armour, Bloodthirst (talent), riding","Bloodthirst ranks at 48, 54, 60"],
- [50,"Recklessness","30 minute cooldown, huge damage"]
+ [
+  1,
+  "Battle Shout",
+  "Keep it up always. New ranks at 12, 22, 32, 42, 52"
+ ],
+ [
+  4,
+  "Charge, Rend",
+  "Train every rank of Rend: all three guides now list it as a must-train"
+ ],
+ [
+  6,
+  "Thunder Clap",
+  "Slows a group of enemies. Fury can skip ranks 3 to 6 (Wowhead), but train them from 40 if you tank: Protection uses it on every pack"
+ ],
+ [
+  8,
+  "Hamstring",
+  "Slows one enemy"
+ ],
+ [
+  10,
+  "Defensive Stance quest: Taunt, Sunder Armor",
+  "Sunder ranks at 22, 34, 46, 58"
+ ],
+ [
+  12,
+  "Overpower, Shield Bash",
+  "Overpower lights up after an enemy dodges"
+ ],
+ [
+  14,
+  "Demoralizing Shout, Tactical Mastery",
+  "Demo Shout ranks at 24, 34, 44, 54"
+ ],
+ [
+  16,
+  "Shield Block",
+  ""
+ ],
+ [
+  18,
+  "Disarm",
+  ""
+ ],
+ [
+  20,
+  "Dual Wield, Victory Rush, Retaliation, Cleave",
+  "Cleave ranks at 30, 40, 50, 60"
+ ],
+ [
+  22,
+  "Intimidating Shout",
+  "Fears enemies around you"
+ ],
+ [
+  26,
+  "Challenging Shout",
+  ""
+ ],
+ [
+  28,
+  "Shield Wall",
+  "Big damage reduction"
+ ],
+ [
+  30,
+  "Berserker Stance quest: Berserker Rage, Intercept, Slam",
+  "Slam is not worth training for Fury (Wowhead). Mocking Blow: rank 1 is enough"
+ ],
+ [
+  36,
+  "Whirlwind",
+  "Needs Berserker Stance. With Improved Whirlwind it is ready every 8 sec"
+ ],
+ [
+  38,
+  "Pummel",
+  "Interrupt in Berserker Stance"
+ ],
+ [
+  40,
+  "Plate armour, riding",
+  "Bloodthirst is a Fury talent: it goes when you switch to Protection at 42"
+ ],
+ [
+  50,
+  "Recklessness",
+  "Rarely used as Protection: Berserker Stance only, and you take 20% more damage (Wowhead)"
+ ]
 ];
 // What to buy at the trainer at each level. Rank levels from Icy Veins and Wowhead, the rest follow Classic and match Wowhead's level 60 ranks.
 const TRAIN_LV = {
@@ -450,17 +522,17 @@ const TRAIN_LV = {
  "34": "Demoralizing Shout rank 3, Sunder Armor rank 3",
  "36": "Whirlwind",
  "38": "Pummel. Skip Thunder Clap rank 4 until 40",
- "40": "Plate armour, Rend rank 5, Cleave rank 3, Execute rank 3, Heroic Strike rank 6. For your Protection spec: Thunder Clap ranks 3 and 4, and Revenge ranks 1 to 3",
- "42": "Battle Shout rank 5, Intercept rank 2",
- "44": "Overpower rank 3, Demoralizing Shout rank 4, Revenge rank 4",
+ "40": "Plate armour, Shield Slam (talent), Rend rank 5, Cleave rank 3, Heroic Strike rank 6, Thunder Clap ranks 3 and 4, Revenge ranks 1 to 3. Skip Execute rank 3 while you save for your mount",
+ "42": "Battle Shout rank 5. Skip Intercept rank 2",
+ "44": "Demoralizing Shout rank 4, Revenge rank 4. Skip Overpower rank 3",
  "46": "Charge rank 3, Sunder Armor rank 4",
- "48": "Bloodthirst rank 2, Shield Slam rank 2, Execute rank 4, Heroic Strike rank 7, Thunder Clap rank 5",
+ "48": "Shield Slam rank 2, Thunder Clap rank 5, Heroic Strike rank 7. Skip Execute rank 4",
  "50": "Recklessness, Rend rank 6, Cleave rank 4",
- "52": "Battle Shout rank 6, Intercept rank 3, Shield Bash rank 3",
- "54": "Bloodthirst rank 3, Shield Slam rank 3, Demoralizing Shout rank 5, Hamstring rank 3, Revenge rank 5",
- "56": "Execute rank 5, Heroic Strike rank 8",
- "58": "Sunder Armor rank 5, Thunder Clap rank 6, Pummel rank 2",
- "60": "Battle Shout rank 7, Bloodthirst rank 4, Shield Slam rank 4, Rend rank 7, Cleave rank 5, Heroic Strike rank 9, Overpower rank 4, Revenge rank 6. Skip Mortal Strike"
+ "52": "Battle Shout rank 6, Shield Bash rank 3. Skip Intercept rank 3",
+ "54": "Shield Slam rank 3, Revenge rank 5, Demoralizing Shout rank 5. Skip Hamstring rank 3",
+ "56": "Heroic Strike rank 8. Execute rank 5 only if gold is spare",
+ "58": "Sunder Armor rank 5, Thunder Clap rank 6. Skip Pummel rank 2",
+ "60": "Battle Shout rank 7, Shield Slam rank 4, Revenge rank 6, Rend rank 7, Cleave rank 5, Heroic Strike rank 9. Skip Overpower and Mortal Strike"
 };
 // Glossary: tap any of these words in the app to see the meaning. [title, words to match, meaning]
 const GLOSSARY = [["Rage","Rage","The resource your abilities cost. It builds when you hit and get hit, starts each fight at zero, and drains after combat."],
@@ -809,10 +881,10 @@ const MILESTONES = {
  ],
  "48": [
   "Zul’Farrak",
-  "Swords and more swords.",
+  "Tank one-handers.",
   [
    "RestedXP takes you into **Zul’Farrak** now.",
-   "Compare every sword that drops by weapon DPS."
+   "Look for **Jang’thraze the Protector** and **Sang’thraze the Deflector**. Compare weapons by DPS."
   ],
   [
    [
@@ -823,10 +895,10 @@ const MILESTONES = {
  ],
  "49": [
   "Maraudon and Thrash Blade",
-  "Your best levelling weapon.",
+  "Kargoz’s top levelling one-hander.",
   [
    "Do **Corruption of Earth and Seed** in Maraudon for **Thrash Blade**.",
-   "Put it in your main hand if its DPS is higher."
+   "**Putridus Wall** shield drops from Lord Vyletongue."
   ],
   []
  ],
@@ -834,9 +906,9 @@ const MILESTONES = {
   "You’re level 50",
   "The home stretch.",
   [
-   "Train **Recklessness**: use it with Death Wish on bosses.",
-   "Upgrade to **Elixir of the Mongoose**.",
-   "Start looking for hit on gear.",
+   "Train **Recklessness**, but you will rarely use it as Protection.",
+   "Alcaz Island Prison: **Fatebound Buckler** quest.",
+   "Start looking for Defense and Hit on gear.",
    "Be in a guild that raids."
   ],
   [
@@ -879,10 +951,10 @@ const MILESTONES = {
   "You’re level 60!",
   "Levelling is done. Now the gear chase.",
   [
-   "Respec to the raid build, but ask Claude for the latest version first.",
+   "Respec to the **4/15/32** tank build, but ask Claude for the latest version first.",
    "Run Blackrock Spire, Stratholme, Scholomance and Dire Maul for pre-raid gear.",
-   "Get to 8% hit, then expertise.",
-   "Stock raid consumables before 9 December."
+   "Defense to 440, hit to 8%, then expertise.",
+   "Stock raid consumables."
   ],
   [
    [
@@ -897,42 +969,220 @@ const MILESTONES = {
  ]
 };
 // What to chase right now: [from, to, text]
-const CHASE = [[1,9,"Any weapon with higher DPS than yours. Keep a **sharpening stone** on it."],[10,15,"**Hammer of Orgrimmar** (Hidden Enemies, Ragefire Chasm). Use a **one-hander and shield** until 20."],[16,20,"**Hammer of Orgrimmar** from Ragefire Chasm. Start the **Brutal Hauberk** chain at 20."],[21,27,"**Wingblade** (Wailing Caverns quest), then **Shadowfang Keep** drops. Two weapons now, fast one in the off-hand."],[28,30,"**Outlaw Sabre** (Baron Aquanis, Blackfathom Deeps). Finish the **Brutal Hauberk**."],[31,33,"**Pronged Reaver** (Razorfen Kraul). Mail with Strength and Agility."],[34,39,"**Sword of Omen** (Into The Scarlet Monastery) and a lucky **Ravager** from Herod. Save **120 gold** for riding."],[40,41,"**Plate** with Strength and Stamina. Buy a cheap **shield** with Stamina from the Auction House (2 to 3 gold) for Protection at 42."],[42,47,"**Aegis of the Scarlet Commander** (High Inquisitor Whitemane, Scarlet Monastery Cathedral) and **Sword of Omen** (quest: Into The Scarlet Monastery). Stamina and armour first."],[48,49,"**Putridus Wall** shield from 45 (Lord Vyletongue, Maraudon). **Mugg’s Jabber** (Overlord Mugg, Krol’dok Stronghold). **Thrash Blade** (Maraudon) is still a great one-hander."],[50,59,"**Stoneshell Guard** shield (Lord Roccor, Blackrock Depths). **Might of Hakkar** (Shade of Hakkar, Sunken Temple). **Hit** on gear, toward 8%."],[60,60,"Pre-raid gear from Blackrock Spire, Stratholme, Scholomance and Dire Maul. Ask Claude for the latest best-in-slot list."]];
+const CHASE = [[1,9,"Any weapon with higher DPS than yours. Keep a **sharpening stone** on it."],[10,15,"**Hammer of Orgrimmar** (Hidden Enemies, Ragefire Chasm). Use a **one-hander and shield** until 20."],[16,20,"**Hammer of Orgrimmar** from Ragefire Chasm. Start the **Brutal Hauberk** chain at 20."],[21,27,"**Wingblade** (Wailing Caverns quest), then **Shadowfang Keep** drops. Two weapons now, fast one in the off-hand."],[28,30,"**Outlaw Sabre** (Baron Aquanis, Blackfathom Deeps). Finish the **Brutal Hauberk**."],[31,33,"**Pronged Reaver** (Razorfen Kraul). Mail with Strength and Agility."],[34,39,"**Sword of Omen** (Into The Scarlet Monastery) and a lucky **Ravager** from Herod. Save **120 gold** for riding."],[40,41,"**Plate** with Strength and Stamina. A cheap **shield** with Stamina from the Auction House for Protection at 42."],[42,44,"**Aegis of the Scarlet Commander** (Whitemane, Scarlet Monastery Cathedral) and **Sword of Omen** (Into The Scarlet Monastery)."],[45,47,"**Aegis of Battle** (Venom to the Undercity, Hinterlands) or **Putridus Wall** (Maraudon). **Mugg’s Jabber** or **Force of the Hippogryph**."],[48,49,"**Jang’thraze / Sang’thraze** (Zul’Farrak), then **Thrash Blade** (Maraudon, Corruption of Earth and Seed): Kargoz’s top pick."],[50,55,"**Fatebound Buckler** (Alcaz Island Prison), **Stoneshell Guard** (Blackrock Depths), **Might of Hakkar** (Sunken Temple). Defense and Hit on gear."],[56,59,"**Lord General’s Sword** or **Dreadforge Retaliator** (Blackrock Depths), **Burrow Barricade** (vendor), **Draconian Deflector** (Upper Blackrock Spire)."],[60,60,"Pre-raid tank gear from Blackrock Spire, Stratholme, Scholomance and Dire Maul. Ask Claude for the latest best-in-slot list."]];
 // [name, min, max, zone, why go]
 const DUNGEONS = [
- ['Ragefire Chasm',13,18,'Orgrimmar','Hidden Enemies quest chain for Hammer of Orgrimmar'],
- ['Ruins of Lordaeron (new)',15,20,'Tirisfal Glades','New Forever dungeon, quests need level 15'],
- ['Wailing Caverns',17,24,'The Barrens','Leaders of the Fang quest for Wingblade'],
- ['Shadowfang Keep',20,26,'Silverpine Forest','Good weapon drops'],
- ['Blackfathom Deeps',22,28,'Ashenvale','Baron Aquanis quest for Outlaw Sabre'],
- ['Excavation Site: Wetlands (new)',24,29,'Wetlands','New Forever dungeon'],
- ['City of Dalaran (new)',28,33,'Alterac Mountains','New Forever dungeon'],
- ['Razorfen Kraul',29,38,'The Barrens','Pronged Reaver, and Roogug for your Brutal Hauberk'],
- ['Gnomeregan',29,38,'Dun Morogh (far for Horde)','Optional'],
- ['Scarlet Monastery: Graveyard',30,38,'Tirisfal Glades','Start of the Monastery wings'],
- ['Scarlet Monastery: Library',33,41,'Tirisfal Glades','Part of Into The Scarlet Monastery (Sword of Omen)'],
- ['The Drowned City (new)',35,40,'Stranglethorn Vale','New Forever dungeon'],
- ['Scarlet Monastery: Armory',36,44,'Tirisfal Glades','Herod drops Ravager'],
- ['Uldaman',36,45,'Badlands',''],
- ['Razorfen Downs',37,46,'The Barrens',''],
- ['Scarlet Monastery: Cathedral',38,46,'Tirisfal Glades',''],
- ["Zul'Farrak",40,47,'Tanaris','Several strong swords'],
- ["Krol'Dok Stronghold (new)",40,45,'Riverglades','New Forever dungeon'],
- ['Maraudon',45,51,'Desolace','Corruption of Earth and Seed quest for Thrash Blade'],
- ['Alcaz Island Prison (new)',48,53,'Dustwallow Marsh','New Forever dungeon'],
- ['Sunken Temple',50,55,'Swamp of Sorrows',''],
- ['Blackrock Depths',52,60,'Blackrock Mountain','Huge dungeon, lots of pre-raid gear'],
- ['Blackmaw Hold (new)',55,60,'Azshara','New Forever dungeon'],
- ['Lower Blackrock Spire',57,60,'Blackrock Mountain',''],
- ['Dire Maul: East',58,60,'Feralas',''],
- ["Shaper's Terrace (new)",58,60,"Un'Goro Crater",'New Forever dungeon'],
- ['Stratholme (both sides)',58,60,'Eastern Plaguelands','Pre-raid gear'],
- ['Scholomance',58,60,'Western Plaguelands','Pre-raid gear'],
- ['Upper Blackrock Spire',60,60,'Blackrock Mountain','Pre-raid gear'],
- ['Dire Maul: West and North',60,60,'Feralas','Pre-raid gear']
+ [
+  "Ragefire Chasm",
+  13,
+  18,
+  "Orgrimmar",
+  "Hidden Enemies quest chain for Hammer of Orgrimmar"
+ ],
+ [
+  "Ruins of Lordaeron (new)",
+  15,
+  20,
+  "Tirisfal Glades",
+  "New Forever dungeon, quests need level 15"
+ ],
+ [
+  "Wailing Caverns",
+  17,
+  24,
+  "The Barrens",
+  "Leaders of the Fang quest for Wingblade"
+ ],
+ [
+  "Shadowfang Keep",
+  20,
+  26,
+  "Silverpine Forest",
+  "Good weapon drops"
+ ],
+ [
+  "Blackfathom Deeps",
+  22,
+  28,
+  "Ashenvale",
+  "Baron Aquanis quest for Outlaw Sabre"
+ ],
+ [
+  "Excavation Site: Wetlands (new)",
+  24,
+  29,
+  "Wetlands",
+  "New Forever dungeon"
+ ],
+ [
+  "City of Dalaran (new)",
+  28,
+  33,
+  "Alterac Mountains",
+  "New Forever dungeon"
+ ],
+ [
+  "Razorfen Kraul",
+  29,
+  38,
+  "The Barrens",
+  "Pronged Reaver, and Roogug for your Brutal Hauberk"
+ ],
+ [
+  "Gnomeregan",
+  29,
+  38,
+  "Dun Morogh (far for Horde)",
+  "Optional"
+ ],
+ [
+  "Scarlet Monastery: Graveyard",
+  30,
+  38,
+  "Tirisfal Glades",
+  "Start of the Monastery wings"
+ ],
+ [
+  "Scarlet Monastery: Library",
+  33,
+  41,
+  "Tirisfal Glades",
+  "Part of Into The Scarlet Monastery (Sword of Omen)"
+ ],
+ [
+  "The Drowned City (new)",
+  35,
+  40,
+  "Stranglethorn Vale",
+  "New Forever dungeon"
+ ],
+ [
+  "Scarlet Monastery: Armory",
+  36,
+  44,
+  "Tirisfal Glades",
+  "Herod drops Ravager"
+ ],
+ [
+  "Uldaman",
+  36,
+  45,
+  "Badlands",
+  ""
+ ],
+ [
+  "Razorfen Downs",
+  37,
+  46,
+  "The Barrens",
+  ""
+ ],
+ [
+  "Scarlet Monastery: Cathedral",
+  38,
+  46,
+  "Tirisfal Glades",
+  "Aegis of the Scarlet Commander shield (Whitemane)"
+ ],
+ [
+  "Zul'Farrak",
+  40,
+  47,
+  "Tanaris",
+  "Jang’thraze and Sang’thraze, tank one-handers"
+ ],
+ [
+  "Krol'Dok Stronghold (new)",
+  40,
+  45,
+  "Riverglades",
+  "Mugg’s Jabber (Overlord Mugg)"
+ ],
+ [
+  "Maraudon",
+  45,
+  51,
+  "Desolace",
+  "Thrash Blade quest, Putridus Wall shield"
+ ],
+ [
+  "Alcaz Island Prison (new)",
+  48,
+  53,
+  "Dustwallow Marsh",
+  "Fatebound Buckler quest, Alcaz Willcrusher"
+ ],
+ [
+  "Sunken Temple",
+  50,
+  55,
+  "Swamp of Sorrows",
+  "Crest of Supremacy shield, Might of Hakkar"
+ ],
+ [
+  "Blackrock Depths",
+  52,
+  60,
+  "Blackrock Mountain",
+  "Stoneshell Guard, Lord General’s Sword, Dreadforge Retaliator"
+ ],
+ [
+  "Blackmaw Hold (new)",
+  55,
+  60,
+  "Azshara",
+  "New Forever dungeon"
+ ],
+ [
+  "Lower Blackrock Spire",
+  57,
+  60,
+  "Blackrock Mountain",
+  ""
+ ],
+ [
+  "Dire Maul: East",
+  58,
+  60,
+  "Feralas",
+  ""
+ ],
+ [
+  "Shaper's Terrace (new)",
+  58,
+  60,
+  "Un'Goro Crater",
+  "New Forever dungeon"
+ ],
+ [
+  "Stratholme (both sides)",
+  58,
+  60,
+  "Eastern Plaguelands",
+  "Pre-raid gear"
+ ],
+ [
+  "Scholomance",
+  58,
+  60,
+  "Western Plaguelands",
+  "Pre-raid gear"
+ ],
+ [
+  "Upper Blackrock Spire",
+  60,
+  60,
+  "Blackrock Mountain",
+  "Draconian Deflector shield, pre-raid gear"
+ ],
+ [
+  "Dire Maul: West and North",
+  60,
+  60,
+  "Feralas",
+  "Pre-raid gear"
+ ]
 ];
-
-/* ===== stages ===== */
 // Every checklist item carries a permanent id (last element). Ticks are saved against it.
 // Never renumber or reuse an id. New items take the next unused number in their list.
 const BIND = {
@@ -951,7 +1201,7 @@ const BIND = {
  "36": "Whirlwind on **R2 + ○**. Move Thunder Clap to **L2 + R2 + down**",
  "38": "Pummel on **R2 + left**",
  "40": "Bloodthirst on **R2 + △**. Move Rend to **L2 + R2 + up**. Mount on **D-pad down** (Hearthstone goes back in your bags). Then switch to Protection and bind its bars (First login setup, step 5)",
- "42": "After the respec your bars are empty of Fury talents. Bind the **Prot** column of the bar table in First login setup over your old buttons. Two changes to that column: keep **Rend** on **L2 + R2 + up**, and put **Concussion Blow** on **L2 + R2 + right** (Disarm stays in the spellbook)",
+ "42": "Rebind everything to the **Protection** column of the bar table in First login setup, while in **Defensive Stance**. Then switch to Battle Stance once and bind **Retaliation** on L2 + R2 + down and **Defensive Stance** on L2 + R2 + □ there",
  "50": "Recklessness on **L2 + R2 + right**. Intimidating Shout comes off the bar"
 };
 const STAGES = [
@@ -1600,7 +1850,7 @@ const STAGES = [
    49
   ],
   "t": "Levels 40 to 49",
-  "s": "Bloodthirst, plate, mount, dual spec",
+  "s": "Protection, plate, mount, Scarlet Monastery",
   "goal": "Switch to Protection at 42, then level and tank in Scarlet Monastery and beyond.",
   "zones": [
    "40-41: Stranglethorn Vale",
@@ -1617,7 +1867,7 @@ const STAGES = [
   "do": [
    [
     40,
-    "Take **Bloodthirst**. It is your main attack now.",
+    "Take **Bloodthirst** for now. It goes when you switch to Protection at 42.",
     "d01"
    ],
    [
@@ -1637,12 +1887,12 @@ const STAGES = [
    ],
    [
     48,
-    "**Zul’Farrak** at 48: several strong swords.",
+    "**Zul’Farrak** at 48: **Jang’thraze the Protector** and **Sang’thraze the Deflector** are good tank one-handers (Kargoz).",
     "d05"
    ],
    [
     42,
-    "Use Gore Drinker’s healing: do not fire all your Rage cooldowns at once, as it only holds 3 stacks.",
+    "Since **1 December**, outdoor enemies hit **20% harder**, each point of Stamina gives **15 health** instead of 10, and food, bandages and potions heal 25% more (Blizzard hotfix). When two items are close, take the one with more Stamina.",
     "d06"
    ],
    [
@@ -1672,7 +1922,7 @@ const STAGES = [
    ],
    [
     40,
-    "Move up to **Elixir of Greater Agility**, and use **Scroll of Strength** when you have them.",
+    "Consumables: **Elixir of Greater Defense** from 43 (Kargoz), healing potions, bandages and XP food always. Food matters most: +5% XP on every kill (Wowhead).",
     "d12"
    ],
    [
@@ -1682,7 +1932,7 @@ const STAGES = [
    ],
    [
     40,
-    "Blacksmithing from 150 to 225: the **Officer’s** plate set (Strength, Agility, Stamina). Belt from the trainer at 150, gauntlets at 175, pauldrons at 210 and wristguards at 225 from a vendor. Great once you wear plate.",
+    "Blacksmithing from 150 to 225: the **Officer’s** plate set (Strength, Agility, Stamina). Belt from the trainer at 150, gauntlets at 175, pauldrons at 210 and wristguards at 225 from a vendor.",
     "d14"
    ],
    [
@@ -1699,32 +1949,55 @@ const STAGES = [
     42,
     "**Profession check:** aim for **Mining about 230** (Mithril and Truesilver: Tanaris and the Hinterlands are on your route) and **Blacksmithing about 215** (Mithril Plate Pants). Do **Triage** at Hammerfall for Artisan First Aid once you have 225.",
     "d17"
+   ],
+   [
+    42,
+    "**Scarlet Monastery:** Cathedral for **Aegis of the Scarlet Commander** (High Inquisitor Whitemane), the shield Icy Veins calls great for levelling. Library for **Sword of Omen** (Into The Scarlet Monastery).",
+    "d18"
+   ],
+   [
+    43,
+    "Feralas: **Weapons of Spirit** gives **Force of the Hippogryph**, a Horde tank one-hander (Kargoz).",
+    "d19"
+   ],
+   [
+    45,
+    "Shield quests on your route (Kargoz): **Venom to the Undercity** in the Hinterlands for **Aegis of Battle**, and the chicken escort in Tanaris for **Optomatic Deflector**.",
+    "d20"
+   ],
+   [
+    42,
+    "**Tank dungeons whenever you can.** Tanks get groups almost at once, and dungeon XP replaces the questing that kills you. Read **Playing Protection** before your first run.",
+    "d21"
    ]
   ],
   "gear": [
-   "Swap to plate pieces as they come, but do not wear worse plate over better mail.",
-   "Key weapons: **Zul’Farrak swords**, **Thrash Blade**.",
-   "Start noting items with Hit.",
-   "Kargoz’s 40 to 60 Horde picks: **Jhordy’s Misplaced Screwdriver** (Gadgetzan reputation vendor), **Gahz’rilla Fang** and **The Hand of Antu’sul** (Zul’Farrak), **Zorbin’s Mega-Slicer** (Zapped Giants quest, Feralas), **Axe of the Ebon Drake** (Set Them Ablaze! quest), **Belgarom’s Hammer**, **Sang’thraze the Deflector / Jang’thraze the Protector** (Zul’Farrak), **Claw of Celebras** (Maraudon), **Thrash Blade** (top priority), **Lifeforce Dirk**.",
-   "For tanking, keep a good one-hander and the best **shield** you find. Shield upgrades add a lot of armour, and Block Value makes Shield Slam hit harder."
+   "**Shield first.** A better shield adds a lot of armour, and its Block Value makes Shield Slam hit harder (Kargoz).",
+   "Shields: **Aegis of the Scarlet Commander** (Scarlet Monastery), **Aegis of Battle** (Hinterlands quest), **Optomatic Deflector** (Tanaris escort), **Putridus Wall** (Maraudon, 45).",
+   "One-handers: **Vanquisher’s Sword** (yours), **Sword of Omen**, **Force of the Hippogryph**, **Mugg’s Jabber** (Krol’dok Stronghold), **Jang’thraze / Sang’thraze** (Zul’Farrak), **Thrash Blade** (Maraudon quest, Kargoz’s top pick).",
+   "Armour: Stamina and Strength first, then armour and Agility. Plate as it comes, but not worse plate over better mail."
   ],
   "rotation": [
    [
     "h",
-    "Protection: one enemy (Icy Veins, Timesaver)"
+    "Protection: one enemy"
    ],
    [
     "ol",
     [
-     "Battle Shout up, Bloodrage between pulls.",
      "Charge in. Vanguard lets you do it in **Defensive Stance**.",
-     "**Shield Block** against melee enemies.",
-     "**Revenge** whenever it lights up. It comes before Shield Slam (Icy Veins).",
+     "**Shield Block** against melee enemies. It does not use the global cooldown.",
+     "**Revenge** whenever it lights up.",
      "**Shield Slam** when Revenge is down.",
      "**Rend** if the enemy will live long enough.",
-     "**Victory Rush** when you are missing health.",
-     "**Heroic Strike** only above 30 Rage (Timesaver)."
+     "**Sunder Armor** with spare global cooldowns.",
+     "**Heroic Strike** only above 30 Rage, and never on a dying enemy.",
+     "**Victory Rush** after the kill."
     ]
+   ],
+   [
+    "note",
+    "Wowhead and Icy Veins put Revenge before Shield Slam; Timesaver, RankedBoost and Kargoz put Shield Slam first. All agree the real rule is never letting either sit ready."
    ],
    [
     "h",
@@ -1734,37 +2007,23 @@ const STAGES = [
     "ol",
     [
      "Pull, then stand still so they all reach you.",
-     "**Thunder Clap** as they arrive, then on cooldown. It hits up to 4.",
-     "**Demoralizing Shout** early.",
-     "**Revenge**, then **Shield Slam** on the enemy you kill first.",
-     "**Sunder Armor** on others when both are on cooldown.",
-     "**Cleave** with spare Rage."
+     "**Thunder Clap** first. It hits up to 4 and has a 6 second cooldown.",
+     "**Demoralizing Shout**. With Thunder Clap it cuts their damage by 30 to 40% (Wowhead).",
+     "**Shield Block, Revenge, Shield Slam** on the enemy you kill first.",
+     "**Sunder** or **Rend** the others when both are on cooldown.",
+     "**Cleave** above 30 Rage.",
+     "**Victory Rush** after each kill."
     ]
    ],
    [
     "p",
-    "Start with 2 or 3 enemies and add more as it feels easy. Shield Wall if a pull goes wrong."
-   ],
-   [
-    "details",
-    "Fury (if you go back to it)",
-    [
-     "Step"
-    ],
-    [
-     [
-      "Bloodthirst and Whirlwind on cooldown, Victory Rush when up, Heroic Strike or Cleave with spare Rage."
-     ],
-     [
-      "Berserker Stance raises damage taken: Battle Stance if you are struggling (Kargoz)."
-     ]
-    ]
+    "More enemies means more Rage, because blocks, dodges and parries give Rage. Start with 2 or 3 and add more as it feels easy. Full solo and dungeon guide: **Playing Protection**."
    ]
   ],
   "tips": [
-   "Kill casters first, or pull them round a corner: they never hit you, so they give no Rage.",
-   "Use defensive buttons before you are in danger, not after (Kargoz).",
-   "Bandage between pulls and keep a healing potion on D-pad up."
+   "Kill casters first, or pull them round a corner. They never hit you, so they give no Rage. Shield Bash them for Rage (Wowhead).",
+   "Use defensive buttons before you are in danger, not after (Kargoz). Warcraft Tavern says use Intimidating Shout, Retaliation and Shield Wall freely to take bigger pulls.",
+   "Keep some Rage at the end of a fight to start the next one (Kargoz)."
   ]
  },
  {
@@ -1774,7 +2033,7 @@ const STAGES = [
    59
   ],
   "t": "Levels 50 to 59",
-  "s": "Recklessness, hit gear, guild",
+  "s": "Shields, Defense elixirs, guild",
   "goal": "Gear toward the hit cap, join a guild, and arrive at 60 ready to raid.",
   "zones": [
    "50: Feralas",
@@ -1791,17 +2050,17 @@ const STAGES = [
   "do": [
    [
     50,
-    "Train **Recklessness**. Pair it with Death Wish on bosses.",
+    "Train **Recklessness**, but as Protection you rarely use it: it needs Berserker Stance and makes you take 20% more damage (Wowhead). At most, for a boss’s last 20% with Execute.",
     "d01"
    ],
    [
     50,
-    "Optional: **Sunken Temple** is not in the route. Skip it while levelling.",
+    "**Sunken Temple** is not in the route, but as a tank it is worth one run: **Crest of Supremacy** shield (Shade of Eranikus) and **Might of Hakkar** (Shade of Hakkar).",
     "d02"
    ],
    [
     56,
-    "**Blackrock Depths** at 56-57. It is huge, so you will come back at 60 for gear.",
+    "**Blackrock Depths** at 56-57: **Stoneshell Guard** shield (Lord Roccor) and **Lord General’s Sword** (General Angerforge). It is huge, so you will come back at 60.",
     "d03"
    ],
    [
@@ -1826,7 +2085,7 @@ const STAGES = [
    ],
    [
     50,
-    "Move up to **Elixir of the Mongoose**, your best Agility elixir.",
+    "Move up to **Elixir of the Phalanx** (armour) or **Elixir of the Grizzly** at 55 (Kargoz), and **Elixir of Greater Fortitude** for health (Wowhead).",
     "d08"
    ],
    [
@@ -1848,22 +2107,37 @@ const STAGES = [
     54,
     "**Profession check:** aim for **Mining 245 to 275** (Thorium: Un’Goro and Felwood are on your route). Blacksmithing past 225 has no published route yet: ask Claude for the latest one.",
     "d12"
+   ],
+   [
+    50,
+    "**Alcaz Island Prison** at 50: the **Fatebound Buckler** quest (Conquest Capped), and **Alcaz Willcrusher** from Overseer Wrex.",
+    "d13"
+   ],
+   [
+    53,
+    "**Burrow Barricade** shield from the vendor Dala Fairmaw (Barkskin Burrow) is a solid backup (RankedBoost).",
+    "d14"
+   ],
+   [
+    50,
+    "Enchants once you have gold to spare (Wowhead): Superior Stamina on chest, Thick or Rugged armour kits.",
+    "d15"
    ]
   ],
   "gear": [
-   "Hit gear starts appearing. Work toward **8% hit**.",
-   "Keep upgrading both weapons.",
-   "Faction-neutral late picks from Kargoz’s list: **Linken’s Sword of Mastery** (It’s Dangerous to Go Alone, Un’Goro Crater), **Lord General’s Sword** (General Angerforge, Blackrock Depths), **Dal’Rend’s** pair (Rend Blackhand, Upper Blackrock Spire).",
-   "Collect some **fire resistance** gear for Onyxia."
+   "Shields: **Fatebound Buckler**, **Crest of Supremacy**, **Stoneshell Guard**, **Burrow Barricade**.",
+   "One-handers: **Thrash Blade** until something clearly better, **Might of Hakkar**, **Lord General’s Sword**, **Dreadforge Retaliator** (Blackrock Depths), **Greatflank Flayer** (quest, 57+).",
+   "Start collecting **Defense** and **Hit** for 60, and some **fire resistance** for Onyxia."
   ],
   "rotation": [
    [
     "p",
-    "Same as 40 to 49. Keep stacking Stamina and armour, and get **Hit** toward 8% for dungeons."
+    "Same as 40 to 49. At 20% health Execute hits hardest, but it needs Battle or Berserker Stance: only swap when you are taking little damage and Rage is low (Wowhead)."
    ]
   ],
   "tips": [
-   "Bank Rage before every boss pull."
+   "Bank Rage before every boss pull.",
+   "Save Last Stand, Shield Wall and Concussion Blow for dangerous pulls (RankedBoost)."
   ]
  },
  {
@@ -1873,8 +2147,8 @@ const STAGES = [
    60
   ],
   "t": "Level 60",
-  "s": "Raid build, pre-raid gear, raids from 9 December",
-  "goal": "Switch to the raid build, gear up, and be ready for raids on 9 December.",
+  "s": "Tank build, pre-raid gear, raids",
+  "goal": "Switch to the tank raid build, gear up, and be ready for raids.",
   "zones": [
    "59-60: Winterspring and Silithus (part 2)",
    "Then level 60 dungeons for pre-raid gear"
@@ -1882,7 +2156,7 @@ const STAGES = [
   "do": [
    [
     60,
-    "Respec Fury to the raid build: **18 Arms / 33 Fury** (Icy Veins). Recheck it first: it may have changed after launch tuning.",
+    "Respec to the **4/15/32** tank build. Wowhead and Timesaver agree on it. Recheck first, as it may change with tuning.",
     "d01"
    ],
    [
@@ -1892,12 +2166,12 @@ const STAGES = [
    ],
    [
     60,
-    "Copy the Phase 1 best-in-slot list from Wowhead once published, and tick items off.",
+    "Copy Wowhead’s **Protection Warrior Best in Slot** list and tick items off.",
     "d03"
    ],
    [
     60,
-    "Reach **8% hit**, then expertise (boss dodge cut by 6.5%), then crit.",
+    "**Defense toward 440** so bosses cannot land critical hits on you, then **hit to 8%** and **expertise to 6.5%** (Icy Veins).",
     "d04"
    ],
    [
@@ -1917,7 +2191,7 @@ const STAGES = [
    ],
    [
     60,
-    "Upload logs to Warcraft Logs from your first raid and compare with top Fury Warriors.",
+    "Upload logs to Warcraft Logs from your first raid and compare with top Protection Warriors.",
     "d08"
    ],
    [
@@ -1932,20 +2206,22 @@ const STAGES = [
    ]
   ],
   "gear": [
-   "Priority: weapon DPS, hit to 8%, expertise, crit, Strength.",
-   "Attack from behind bosses so they cannot parry you.",
+   "Tank priority: Stamina, armour, Defense to 440, hit to 8%, expertise 6.5% (Icy Veins).",
+   "**Draconian Deflector** (General Drakkisath, Upper Blackrock Spire) is a top pre-raid shield (Kargoz).",
    "Spirit and Intellect do nothing for you."
   ],
   "rotation": [
    [
+    "h",
+    "Tanking a boss (Wowhead)"
+   ],
+   [
     "ol",
     [
-     "Keep Battle Shout up.",
-     "Execute when the boss is low.",
-     "Bloodthirst on cooldown.",
-     "Whirlwind on cooldown.",
-     "Overpower after a dodge, then swap back.",
-     "Heroic Strike or Cleave only if the next Bloodthirst and Whirlwind are still affordable."
+     "Charge or pull, then maximise threat in the first few presses.",
+     "**Shield Block, Revenge, Shield Slam** on cooldown.",
+     "Keep **5 Sunder Armor** stacks, **Thunder Clap**, **Battle Shout** and **Demoralizing Shout** up. If you are the only Warrior, these are yours.",
+     "**Heroic Strike** above 30 Rage."
     ]
    ],
    [
@@ -1955,17 +2231,18 @@ const STAGES = [
    [
     "ul",
     [
-     "**Death Wish + Recklessness** together on bosses.",
-     "**Berserker Rage** for Rage, and to ignore Fear.",
-     "**Bloodrage** before pulls.",
-     "**Retaliation / Shield Wall** if a boss turns on you."
+     "**Shield Wall** before a big hit, not after. Defensive Stance only.",
+     "**Last Stand** when health drops fast.",
+     "**Taunt** anything that leaves you. **Mocking Blow** (Battle Stance) if Taunt misses.",
+     "**Challenging Shout**: taunts everything nearby for 5 seconds, for emergencies.",
+     "**Retaliation** before a big pack (Battle Stance)."
     ]
    ]
   ],
   "tips": [
    "**Raids at launch (9 December, level 60, weekly reset):** Barrow Deeps (10 players, 8 bosses, entrances in Mount Hyjal, Winterspring and Blackmaw Hold), Hyjal Summit (20 players, 13 bosses), Onyxia’s Lair (40 players, needs the Drakefire Amulet). Each full clear also earns a Legacy point.",
-   "Enrage is optional in raids. If it rarely triggers, Icy Veins suggests Improved Execute 2/2, Improved Berserker Rage 2/2 and 1 point in Spearing Strike instead.",
-   "Fury is weaker on long single-target fights where you take little damage, and strongest when there are several enemies."
+   "With another Warrior in the raid, agree who keeps Sunder, Thunder Clap and Demoralizing Shout up.",
+   "Dungeon variant at 60: keep Improved Thunder Clap for packs (Timesaver)."
   ]
  }
 ];
@@ -2310,135 +2587,135 @@ const REF = [
    ],
    [
     "p",
-    "**The plan:** the attacks you press every few seconds go on **R2 + face buttons**, the easiest to reach. Shouts and cooldowns go on **L2**. Stances and rare buttons go on **L2 + R2**. Two slots get a stand-in early so they are not empty for 30 levels: Rend borrows the Bloodthirst slot and Thunder Clap borrows the Whirlwind slot, and each moves when the real ability arrives. Your level guide tells you every binding on the day you learn the ability."
+    "**The plan (Protection, from 42):** R2 holds your rotation, the buttons you press every few seconds: Shield Slam, Revenge, Thunder Clap and Shield Block on the face buttons, Charge, Heroic Strike, Victory Rush and Shield Bash on the arrows. L2 holds the buttons you press once or twice a fight: Sunder, shouts, Cleave, Rend, Bloodrage, Concussion Blow and Taunt. L2 + R2 holds stances, emergencies and rare buttons. No trigger holds potion, food, mount and Skysight."
    ],
    [
     "table",
     [
      "Buttons",
-     "Fury (level)",
-     "Prot (40+)"
+     "Protection (42+)",
+     "Fury (levels 1-41)"
     ],
     [
      [
       "R2 + □",
-      "Heroic Strike (1)",
-      "Heroic Strike"
+      "Shield Slam",
+      "Heroic Strike (1)"
      ],
      [
       "R2 + △",
-      "Bloodthirst (40). Rend until then",
-      "Shield Slam"
+      "Revenge",
+      "Bloodthirst (40). Rend until then"
      ],
      [
       "R2 + ○",
-      "Whirlwind (36). Thunder Clap until then",
-      "Revenge"
+      "Thunder Clap",
+      "Whirlwind (36). Thunder Clap until then"
      ],
      [
       "R2 + ✕",
-      "Execute (24)",
-      "Sunder Armor"
+      "Shield Block",
+      "Execute (24)"
      ],
      [
       "R2 + up",
-      "Charge (4)",
-      "Charge"
+      "Charge",
+      "Charge (4)"
      ],
      [
       "R2 + right",
-      "Overpower (12)",
-      "Taunt"
+      "Heroic Strike",
+      "Overpower (12)"
      ],
      [
       "R2 + down",
-      "Victory Rush (20)",
-      "Victory Rush"
+      "Victory Rush",
+      "Victory Rush (20)"
      ],
      [
       "R2 + left",
-      "Pummel (38)",
-      "Shield Bash"
+      "Shield Bash",
+      "Pummel (38)"
      ],
      [
       "L2 + □",
-      "Bloodrage (10)",
-      "Bloodrage"
+      "Sunder Armor",
+      "Bloodrage (10)"
      ],
      [
       "L2 + △",
-      "Death Wish (30)",
-      "Shield Block"
+      "Demoralizing Shout",
+      "Death Wish (30)"
      ],
      [
       "L2 + ○",
-      "Berserker Rage (30)",
-      "Shield Wall"
+      "Cleave",
+      "Berserker Rage (30)"
      ],
      [
       "L2 + ✕",
-      "Reckless Swings (28)",
-      "Last Stand"
+      "Rend",
+      "Reckless Swings (28)"
      ],
      [
       "L2 + up",
-      "Battle Shout (1)",
-      "Battle Shout"
+      "Battle Shout",
+      "Battle Shout (1)"
      ],
      [
       "L2 + right",
-      "Hamstring (8)",
-      "Mocking Blow"
+      "Bloodrage",
+      "Hamstring (8)"
      ],
      [
       "L2 + down",
-      "Demoralizing Shout (14)",
-      "Demoralizing Shout"
+      "Concussion Blow",
+      "Demoralizing Shout (14)"
      ],
      [
       "L2 + left",
-      "Intercept (30)",
-      "Challenging Shout"
+      "Taunt",
+      "Intercept (30)"
      ],
      [
       "L2 + R2 + □",
-      "Battle Stance (1)",
-      "Battle Stance"
+      "Defensive Stance",
+      "Battle Stance (1)"
      ],
      [
       "L2 + R2 + △",
-      "Berserker Stance (30)",
-      "Berserker Stance"
+      "Battle Stance",
+      "Berserker Stance (30)"
      ],
      [
       "L2 + R2 + ○",
-      "Defensive Stance (10)",
-      "Defensive Stance"
+      "Shield Wall",
+      "Defensive Stance (10)"
      ],
      [
       "L2 + R2 + ✕",
-      "Cleave (20)",
-      "Cleave"
+      "Last Stand",
+      "Cleave (20)"
      ],
      [
       "L2 + R2 + up",
-      "Rend (moves here at 40)",
-      "Concussion Blow"
+      "Intimidating Shout",
+      "Rend (moves here at 40)"
      ],
      [
       "L2 + R2 + right",
-      "Intimidating Shout (22). Recklessness from 50",
-      "Disarm"
+      "Challenging Shout",
+      "Intimidating Shout (22)"
      ],
      [
       "L2 + R2 + down",
-      "Thunder Clap (moves here at 36)",
-      "Thunder Clap"
+      "Retaliation (Battle Stance)",
+      "Thunder Clap (moves here at 36)"
      ],
      [
       "L2 + R2 + left",
-      "Walk on Air (bandages later)",
-      "Bandages"
+      "Bandages",
+      "Walk on Air (bandages later)"
      ],
      [
       "No trigger + up",
@@ -2452,19 +2729,19 @@ const REF = [
      ],
      [
       "No trigger + down",
-      "Hearthstone, mount at 40",
-      "Mount"
+      "Mount",
+      "Hearthstone, mount at 40"
      ],
      [
       "No trigger + left",
-      "Skysight (Skyborne racial)",
-      "Skysight"
+      "Skysight",
+      "Skysight (Skyborne racial)"
      ]
     ]
    ],
    [
     "p",
-    "**Left off the bar for Fury:** Taunt, Sunder Armor, Shield Bash, Shield Block, Mocking Blow, Disarm, Retaliation, Challenging Shout, Shield Wall, Slam and Revenge. You don’t use them while levelling Fury solo. They all go on the Protection bars instead."
+    "**Left off the Protection bar:** Berserker Stance, Berserker Rage, Recklessness, Intercept, Hamstring, Mocking Blow, Disarm, Execute, Overpower and Pummel. Cast them from the spellbook the rare times you need them. **Why this layout:** every guide puts Shield Block, Revenge, Shield Slam and Thunder Clap at the top of the priority list, so they get the easiest four buttons. Heroic Strike sits next to them because you press it whenever Rage is above 30. Your emergencies (Shield Wall, Last Stand) sit together on the hardest layer, so you never hit them by accident."
    ],
    [
     "p",
@@ -2472,15 +2749,15 @@ const REF = [
    ],
    [
     "p",
-    "**Stances:** Classic swaps part of your bar when you change stance. If the no-trigger D-pad (potion, food, Hearthstone, Skysight) goes empty after you switch to Defensive at 10 or Berserker at 30, bind those four again while in that stance. You only do it once per stance."
+    "**Stances:** Classic swaps part of your bar when you change stance. Bind the whole layout while in **Defensive Stance**, where you spend almost all your time. Then switch to Battle Stance once and bind **Retaliation** on L2 + R2 + down and **Defensive Stance** on L2 + R2 + □ there too, so you can always get back. If the no-trigger D-pad goes empty in a stance, bind those four again in it."
    ],
    [
     "p",
-    "**Protection bars:** dual spec keeps a separate set of bars for each spec. At 40, switch to Protection and bind the right-hand column. The slots match on purpose: your main hit is still R2 + △, your interrupt is still R2 + left. If switching spec does not change your bars, tell Claude and the layout will be redone to share one set."
+    "**One set of bars:** you are not using dual spec for now, so the Protection layout replaces your Fury buttons. If you buy dual spec later for Fury, it keeps a separate set of bars for each spec, and the Fury column is still here."
    ],
    [
     "p",
-    "**Where this comes from:** controller guides (Warcraft Tavern) agree on the principle: most-used abilities on the face buttons, the D-pad for less urgent ones. No trusted source publishes a full Fury controller layout for Forever, so the slot choices are Claude’s, built on that principle and the Fury priority."
+    "**Where this comes from:** no trusted source publishes a controller layout for Forever, so the slot choices are Claude’s. They follow the rotation order that Wowhead, Icy Veins and Timesaver agree on, and Warcraft Tavern’s controller principle: most-used abilities on the easiest buttons."
    ],
    [
     "check",
@@ -2541,7 +2818,7 @@ const REF = [
       "addcfg-09"
      ],
      [
-      "**Pawn:** it would not load on GeForce Now at launch. Without it, use the **item level** Baganator shows on your bags, the game’s comparison tooltip, and **Picking upgrades**. If Pawn starts working, type **/pawn** and pick the **Warrior Fury** scale.",
+      "**Pawn:** it would not load on GeForce Now at launch. Without it, use the **item level** Baganator shows on your bags, the game’s comparison tooltip, and **Picking upgrades**. If Pawn starts working, type **/pawn** and pick its **Warrior Protection** (tank) scale.",
       "addcfg-10"
      ],
      [
@@ -2690,6 +2967,7 @@ const REF = [
     "ul",
     [
      "Hitting harder does **not** give more Rage. More swings, more hits and crits do.",
+     "As Protection, **blocks, dodges and parries give Rage**, so being hit by several enemies fills your Rage fast.",
      "Crits give double Rage.",
      "Start every fight with Rage banked. Charge, Bloodrage and Berserker Rage help.",
      "Heroic Strike and Cleave replace your next swing, so that swing gives no Rage. Use them only with spare Rage.",
@@ -2707,17 +2985,17 @@ const REF = [
      [
       "Battle",
       "Level 1",
-      "Levelling up to 30, Charge, Overpower, Rend, Thunder Clap"
+      "Retaliation, Mocking Blow, Hamstring, Overpower"
      ],
      [
       "Defensive",
       "Quest at 10",
-      "Tanking"
+      "Almost everything as Protection: Revenge, Shield Wall, Charge with Vanguard, Thunder Clap"
      ],
      [
       "Berserker",
       "Quest at 30",
-      "Your main Fury stance: more crit, more damage taken. Whirlwind, Pummel, Intercept"
+      "Only Berserker Rage, Intercept and Recklessness, then back to Defensive. You take more damage"
      ]
     ]
    ],
@@ -2799,7 +3077,7 @@ const REF = [
   "b": [
    [
     "p",
-    "In Forever, Protection is the fastest and safest way to level a Warrior. Being hit gives you Rage, so a group of enemies fuels you instead of killing you."
+    "In Forever, Protection is the fastest and safest way to level a Warrior. Icy Veins, Timesaver, Conquest Capped, Wowhead, Kargoz and RankedBoost all agree. Being hit gives you Rage, so a group of enemies fuels you instead of killing you."
    ],
    [
     "h",
@@ -2868,7 +3146,7 @@ const REF = [
    ],
    [
     "note",
-    "Timesaver’s levelling order. Icy Veins agrees on the core and offers Defiance in place of Improved Bloodrage. After 42 your level guide gives one point at a time, ending 10/10/31 at 60."
+    "Timesaver’s levelling order; Conquest Capped matches it, and Icy Veins and RankedBoost agree up to 40. After 42 your level guide gives one point at a time, ending 10/10/31 at 60. Tanking more than questing? Take **Defiance** in place of Improved Bloodrage (Wowhead, Kargoz)."
    ],
    [
     "check",
@@ -2887,7 +3165,7 @@ const REF = [
       "prot-03"
      ],
      [
-      "Prot bar column bound (First login setup)",
+      "Protection bar layout bound (First login setup)",
       "prot-04"
      ]
     ]
@@ -2899,68 +3177,91 @@ const REF = [
    [
     "ul",
     [
-     "**Defensive Stance** for almost everything (Icy Veins).",
-     "Battle Stance only for Hamstring, Retaliation or Mocking Blow.",
-     "Berserker Stance only for Intercept or Berserker Rage, then back to Defensive.",
-     "Switching stance throws away Rage, except the 10 kept by Tactical Mastery."
+     "**Defensive Stance** for almost everything (Icy Veins, Kargoz).",
+     "**Battle Stance** only for Retaliation, Mocking Blow or Hamstring.",
+     "**Berserker Stance** only for Berserker Rage or Intercept, then straight back.",
+     "Changing stance throws away Rage above 10. Don’t swap when Rage is high or you are taking heavy damage (Wowhead)."
     ]
    ],
    [
     "h",
-    "One enemy"
+    "Solo: one enemy"
    ],
    [
     "ol",
     [
-     "Charge, then Battle Shout and Demoralizing Shout (Timesaver).",
-     "Shield Block, Revenge, then Shield Slam.",
-     "Rend if it will live long enough.",
-     "Heroic Strike only above 30 Rage.",
-     "Victory Rush after the kill."
+     "Charge, then Battle Shout and Bloodrage.",
+     "**Shield Block** (it does not use the global cooldown).",
+     "**Revenge** whenever it lights up, **Shield Slam** when it does not.",
+     "**Rend** if it will live long enough. **Sunder** in spare moments.",
+     "**Heroic Strike** above 30 Rage, never on a dying enemy (Kargoz).",
+     "**Victory Rush** after the kill."
     ]
    ],
    [
     "h",
-    "Several enemies"
+    "Solo: a group"
    ],
    [
     "ol",
     [
      "Pull them together and let them come to you.",
-     "Thunder Clap, then Demoralizing Shout.",
-     "Revenge and Shield Slam on the one you kill first.",
-     "Sunder Armor the rest when both are on cooldown, Cleave with spare Rage.",
-     "Victory Rush after each kill."
+     "**Thunder Clap**, then **Demoralizing Shout**. Together they cut enemy damage by 30 to 40% (Wowhead).",
+     "**Shield Block, Revenge, Shield Slam** on the one you kill first.",
+     "Spread **Rend** or **Sunder** on the rest, **Cleave** above 30 Rage.",
+     "**Victory Rush** after each kill."
     ]
    ],
    [
-    "p",
-    "Start with 2 or 3 green or low-yellow enemies and add more once it feels easy. No guide gives a number."
-   ],
-   [
     "h",
-    "When it goes wrong"
+    "Solo: how big to pull"
    ],
    [
     "ul",
     [
-     "**Shield Wall**: 60% less damage for 12 seconds, 15 minute cooldown.",
-     "**Last Stand**: extra health for a short time.",
-     "**Intimidating Shout** from the spellbook to scatter a group and run.",
-     "Use your defensive buttons early, before you are low (Kargoz)."
+     "No guide gives a number. Start with 2 or 3 green or low-yellow enemies and add more once it feels easy.",
+     "Use **Intimidating Shout**, **Retaliation** and **Shield Wall** freely to take bigger pulls (Warcraft Tavern). Retaliation and Shield Wall have separate 15 minute cooldowns.",
+     "Since **1 December** outdoor enemies hit **20% harder**, so be more careful than older videos suggest.",
+     "Grinding? Green enemies a few levels below you miss and dodge less often (Kargoz)."
+    ]
+   ],
+   [
+    "h",
+    "Solo: when it goes wrong"
+   ],
+   [
+    "ol",
+    [
+     "**Shield Wall**: 60% less damage for 12 seconds.",
+     "**Last Stand**: extra health for 20 seconds.",
+     "**Healing potion**, then **Victory Rush** as soon as something dies.",
+     "**Intimidating Shout** to scatter them, then run or bandage.",
+     "**Concussion Blow** to stun the hardest hitter."
     ]
    ],
    [
     "warn",
-    "**Casters are your weak spot.** They never hit you, so you get no Rage from them. Pull them round a corner so they have to come to you, or Shield Bash their casts. Kill them first."
+    "**Casters are your weak spot.** They never hit you, so they give no Rage. Pull them round a corner so they have to come to you (Conquest Capped), Shield Bash their casts for Rage (Wowhead), and kill them first."
    ],
    [
     "h",
-    "Stats while levelling (Timesaver)"
+    "Between fights"
+   ],
+   [
+    "ul",
+    [
+     "Bandage first, it is faster than food (Conquest Capped). XP food keeps the +5% XP buff up.",
+     "Keep a little Rage at the end of a fight to open the next one (Kargoz).",
+     "**Thrill of Adventure** in Legacy gives up to 5% health back per kill outside dungeons."
+    ]
+   ],
+   [
+    "h",
+    "Dungeons"
    ],
    [
     "p",
-    "Weapon, then Strength, Stamina, the best armour you can wear, and Agility."
+    "Tanks get groups fastest, and Wowhead calls Protection very sought after: high damage, solid threat, sturdy. The full tanking steps are in **Dungeons and raids**."
    ],
    [
     "h",
@@ -2977,7 +3278,17 @@ const REF = [
      [
       "40-48",
       "Aegis of the Scarlet Commander",
-      "High Inquisitor Whitemane, Scarlet Monastery Cathedral"
+      "Whitemane, Scarlet Monastery Cathedral"
+     ],
+     [
+      "40-50",
+      "Aegis of Battle",
+      "Venom to the Undercity, Hinterlands"
+     ],
+     [
+      "40-50",
+      "Optomatic Deflector",
+      "Chicken escort, Tanaris"
      ],
      [
       "45",
@@ -2985,15 +3296,66 @@ const REF = [
       "Lord Vyletongue, Maraudon"
      ],
      [
+      "48-53",
+      "Fatebound Buckler",
+      "Quest, Alcaz Island Prison"
+     ],
+     [
       "49-55",
       "Stoneshell Guard",
       "Lord Roccor, Blackrock Depths"
+     ],
+     [
+      "51-52",
+      "Crest of Supremacy",
+      "Shade of Eranikus, Sunken Temple"
+     ],
+     [
+      "53-54",
+      "Burrow Barricade",
+      "Vendor, Barkskin Burrow"
+     ],
+     [
+      "58+",
+      "Draconian Deflector",
+      "General Drakkisath, Upper Blackrock Spire"
      ]
     ]
    ],
    [
     "note",
-    "Shields from RankedBoost’s levelling gear list. Until Aegis drops, any Auction House shield with Stamina at about level 40 for 2 to 3 gold is fine."
+    "Shields from Kargoz, RankedBoost, Icy Veins and Conquest Capped. Until a dungeon shield drops, any Auction House shield with Stamina at your level for 2 to 3 gold is fine."
+   ]
+  ]
+ },
+ {
+  "id": "protkb",
+  "t": "Protection research",
+  "s": "Where the guides agree, where they differ, and what this app chose",
+  "when": "Only if you want to know why the app says what it says",
+  "b": [
+   [
+    "p",
+    "Checked on 29 December 2026 against Icy Veins, Timesaver, Wowhead, Kargoz, Conquest Capped, Warcraft Tavern and RankedBoost, plus Blizzard’s 1 December hotfix."
+   ],
+   [
+    "ul",
+    [
+     "**Best levelling spec.** All seven: Protection. **App:** Protection from 42.",
+     "**Talents 10 to 40.** Timesaver, Conquest Capped, RankedBoost and Icy Veins agree. **App:** That order.",
+     "**Talents 41 to 60.** Timesaver and Conquest Capped: Arms and Fury tier 1 (10/10/31). Kargoz: deeper Protection (5/6/40). **App:** Timesaver, the only exact order; Defiance swap if you mostly tank.",
+     "**Build at 60.** Wowhead and Timesaver: 4/15/32. **App:** 4/15/32.",
+     "**Revenge or Shield Slam first.** Split: Wowhead and Icy Veins say Revenge, Timesaver, RankedBoost and Kargoz say Shield Slam. **App:** Revenge when lit, Shield Slam otherwise. Both on cooldown.",
+     "**Stance.** All: Defensive. **App:** Defensive, Battle only for Retaliation.",
+     "**Levelling stats.** Weapon DPS first everywhere. Strength vs Stamina split. **App:** Stamina and Strength equal, Stamina on close calls (1 December buff).",
+     "**Pull size.** No guide gives a number. **App:** Start at 2 or 3.",
+     "**Casters.** All: the weak spot. **App:** Corner pulls, Shield Bash, kill first.",
+     "**Controller layout.** No guide publishes one. **App:** Claude’s, from the agreed rotation order."
+    ]
+   ],
+   [
+    "note",
+    "If a guide changes, ask Claude to recheck this page and update the app."
    ]
   ]
  },
@@ -3016,67 +3378,56 @@ const REF = [
  {
   "id": "stats",
   "t": "Stats explained",
-  "s": "What to look for on items, and why",
+  "s": "What to look for on items, as Protection",
   "b": [
    [
     "table",
     [
      "Stat",
-     "Damage",
-     "Rage"
+     "Why it matters to you"
     ],
     [
      [
       "Weapon DPS",
-      "Most important",
-      "No"
-     ],
-     [
-      "Hit",
-      "Fewer misses",
-      "Yes"
-     ],
-     [
-      "Expertise",
-      "Fewer dodges",
-      "Yes"
-     ],
-     [
-      "Haste (racial)",
-      "More swings",
-      "Yes"
-     ],
-     [
-      "Crit",
-      "Bigger hits, triggers Flurry",
-      "Double per crit"
-     ],
-     [
-      "Strength",
-      "1 = 2 attack power, scales Bloodthirst",
-      "No"
-     ],
-     [
-      "Agility",
-      "20 = 1% crit at 60",
-      "Via crit"
+      "Still first while levelling: your swings are most of your damage and Rage (Timesaver, Warcraft Tavern)"
      ],
      [
       "Stamina",
-      "Survival",
-      "No"
+      "Health. Worth 50% more since 1 December (15 health per point). Victory Rush heals more with more health (Conquest Capped)"
+     ],
+     [
+      "Strength",
+      "Attack power: more damage and threat"
+     ],
+     [
+      "Armour",
+      "Less physical damage. Your shield is the biggest single source"
+     ],
+     [
+      "Block Value",
+      "Blocked hits do less damage, and Shield Slam hits harder (Kargoz)"
+     ],
+     [
+      "Defense",
+      "Fewer hits and crits on you. 440 at 60 for bosses"
+     ],
+     [
+      "Agility",
+      "A little crit, dodge and armour"
+     ],
+     [
+      "Hit",
+      "Fewer misses on taunts and Shield Slam. 8% at 60"
      ]
     ]
    ],
    [
     "ul",
     [
-     "Levelling priority: weapon DPS, then **Strength and Agility**, then Hit when you find it, then Stamina. Kargoz says \"Agility is king\" for crit and Flurry; Icy Veins leans Strength for Bloodthirst. Items with both are your best.",
-     "Level 60 priority (Icy Veins): weapon DPS, hit to 8%, expertise, crit, Strength.",
-     "Dual wield auto attacks have an extra 19% miss chance. Special attacks like Bloodthirst do not.",
-     "No penalty for wearing mail or leather in Forever, just less armour.",
-     "Spirit and Intellect do nothing for your damage.",
-     "Best-in-slot lists are empty until launch: about 80% of level 60 items are hidden."
+     "**Levelling priority:** weapon DPS, then **Stamina and Strength** about equal, then armour, then Agility. Timesaver and Kargoz lean Strength, Conquest Capped leans Stamina, and the 1 December Stamina buff tips close calls towards Stamina.",
+     "**At 60 (Icy Veins):** Stamina and armour for survival, Defense to 440, hit to 8%, expertise 6.5%.",
+     "Spirit and Intellect do nothing for you.",
+     "No penalty for wearing mail in Forever, just less armour."
     ]
    ],
    [
@@ -3147,11 +3498,11 @@ const REF = [
     "cons",
     [
      [
-      "Sharpening stones or weightstones on both weapons.",
+      "A sharpening stone or weightstone on your weapon.",
       "cons-01"
      ],
      [
-      "Healing potions for your level.",
+      "Healing potions for your level. All potions share one 2 minute cooldown (Wowhead).",
       "cons-02"
      ],
      [
@@ -3159,11 +3510,11 @@ const REF = [
       "cons-03"
      ],
      [
-      "XP food. Longjaw Mud Snapper is cheap and adds attack power.",
+      "XP food. Wowhead calls it the most important consumable: +5% XP per kill.",
       "cons-04"
      ],
      [
-      "Agility elixirs when affordable.",
+      "Defense or Stamina elixirs when affordable.",
       "cons-05"
      ],
      [
@@ -3185,20 +3536,20 @@ const REF = [
       "Recovery"
      ],
      [
-      "Cloak",
-      "Lesser Agility"
+      "Chest",
+      "Lesser Stats, Superior Stamina at 50+"
      ],
      [
-      "Chest",
-      "Lesser Stats"
+      "Shield",
+      "Lesser Stamina"
      ],
      [
       "Legs, hands",
-      "Forceful Medium Armor Kit"
+      "Forceful armour kits (Thick, then Rugged)"
      ],
      [
       "Boots",
-      "Minor Speed"
+      "Minor Speed or Lesser Stamina"
      ]
     ]
    ],
@@ -3233,41 +3584,46 @@ const REF = [
    ],
    [
     "h",
-    "Consumables by level (Kargoz)"
+    "Consumables by level (Kargoz, Wowhead)"
    ],
    [
     "table",
     [
      "Level",
-     "Agility elixir",
+     "Elixir",
      "Also"
     ],
     [
      [
-      "10+",
-      "Minor Agility",
+      "16+",
+      "Elixir of Lesser Defense",
       "Rough stones, bandages"
      ],
      [
       "20+",
-      "Lesser Agility",
+      "Elixir of Ogre’s Strength, Free Action Potion",
       "Dynamite for split pulls"
      ],
      [
-      "40+",
-      "Greater Agility",
-      "Scrolls of Strength"
+      "26+",
+      "Troll’s Blood Elixir, Elixir of Defense (29)",
+      "Rage Potion"
      ],
      [
-      "50+",
-      "Elixir of the Mongoose",
+      "43+",
+      "Elixir of Greater Defense, Elixir of Greater Fortitude",
+      "Superior Healing Potions"
+     ],
+     [
+      "55+",
+      "Elixir of the Phalanx, Elixir of the Grizzly",
       "Songflower Serenade (Felwood)"
      ]
     ]
    ],
    [
     "p",
-    "If you only keep one buff up, make it **sharpening stones or weightstones on both weapons**. In Forever they stack with other weapon buffs. **SAF-T** items give you some bombs and gadgets without Engineering."
+    "If you only keep one buff up, make it **XP food**. Then a sharpening stone on your weapon. **SAF-T** items give you some bombs and gadgets without Engineering."
    ],
    [
     "h",
@@ -3448,20 +3804,18 @@ const REF = [
    [
     "ol",
     [
-     "**Weapons: take the higher weapon DPS.** Both Icy Veins and Kargoz say a better weapon beats a few extra stats almost every time.",
-     "Two weapons with similar DPS: prefer a **fast off-hand** (more swings, more Rage) and a **slower main hand** (harder Whirlwind hits) (Icy Veins).",
-     "Check you have the **weapon skill** for its type before you rely on it. Level the skill on easy enemies first.",
-     "**Armour: add up Strength and Agility.** The piece with more of the two combined usually wins. Kargoz leans Agility, Icy Veins leans Strength, so treat them as roughly equal.",
-     "**Hit** on an item is a bonus: take it when the other stats are close.",
-     "**Stamina** is the tie-breaker.",
-     "**Ignore** Intellect, Spirit, spell damage and healing. They do nothing for you.",
-     "Armour type: mail until 40, then plate. Do not wear worse plate just because it is plate.",
-     "Nothing useful on offer? Take the reward that **sells for the most** to a vendor. You will need the gold for riding."
+     "**Shield first.** More armour and Block Value beats almost anything else for that slot.",
+     "**Weapon: take the higher DPS.** Kargoz and Wowhead prefer fast one-handers when DPS is close. Only one-handers: you need the shield.",
+     "Check you have the **weapon skill** for its type before you rely on it.",
+     "**Armour: add up Stamina and Strength.** The piece with more of the two usually wins.",
+     "**Defense, Block and armour** break ties, and matter more as you tank harder content.",
+     "**Hit** is a bonus at 60.",
+     "**Ignore** Intellect and Spirit."
     ]
    ],
    [
     "note",
-    "**Addon shortcut:** Pawn would not load on GeForce Now at launch, so use the rules above. If it ever starts working, it puts a green arrow on upgrades and marks the best quest reward: choose its Warrior Fury scale and still sanity check it with these rules."
+    "**Addon shortcut:** in RestedXP, type **/rxp**, go to **Tips**, and set **Talents** to **Protection** so its upgrade scores match your spec. Pawn, if it ever loads, has a Warrior Protection scale. Still sanity check with the rules above."
    ],
    [
     "h",
@@ -3473,7 +3827,7 @@ const REF = [
      "**Grey items:** RestedXP’s inventory manager sells them when you visit a vendor.",
      "**Gear you have worn:** it is now bound to you. Sell it to a vendor.",
      "**Green or better items that say \"Binds when equipped\" and you have never worn:** sell them on the **Auction House** with Auctionator. They are worth far more there than at a vendor.",
-     "**Keep a decent one-hander and a shield** in your bags from about level 35, for your Protection spec at 40.",
+     "**Keep your Fury weapons** only if you plan to buy dual spec for Fury later. Otherwise sell them.",
      "Bags full? Mail spare items to your bank alt, if you made one."
     ]
    ]
@@ -3798,7 +4152,7 @@ const REF = [
     [
      "Bag space is the first thing to run out. Buy the biggest bags you can afford and fill all four slots.",
      "Vendor bags are small. Tailors sell Linen, Wool and Silk Bags on the Auction House, usually cheaply.",
-     "RestedXP’s inventory manager sells grey junk for you. Keep: stones, potions, bandages, food, campfire kits and your thrown weapon."
+     "RestedXP’s inventory manager sells grey junk for you. Keep: stones, potions, bandages, food, campfire kits and your thrown weapon or gun."
     ]
    ],
    [
@@ -3870,8 +4224,8 @@ const REF = [
    [
     "ul",
     [
-     "Let the tank pull. Wait a second or two before attacking so they build threat.",
-     "Interrupt casters with Pummel. Say \"kick\" in chat if you are covering a caster.",
+     "You are the tank: you pull, and you set the pace. Say in chat if you need a moment.",
+     "Interrupt casters with Shield Bash.",
      "Watch the healer’s mana and wait for them between pulls."
     ]
    ]
@@ -3908,31 +4262,24 @@ const REF = [
    ],
    [
     "h",
-    "As Fury"
-   ],
-   [
-    "ul",
-    [
-     "Let the tank hit first. Whirlwind pulls everything near you.",
-     "Stand behind enemies.",
-     "Interrupt casters with Pummel.",
-     "Watch Death Wish: you take more damage."
-    ]
-   ],
-   [
-    "h",
-    "As Protection"
+    "How to tank (Wowhead, Conquest Capped)"
    ],
    [
     "ol",
     [
-     "Pull with your thrown weapon or Charge, then Defensive Stance.",
-     "Shield Slam and Revenge whenever ready.",
-     "Sunder and Thunder Clap to hold several enemies.",
-     "Tab between targets so each has some threat on you.",
-     "Keep Rage for Shield Block and Shield Bash.",
-     "Wait for your healer’s mana before big pulls."
+     "Wait for the healer’s mana. Mark the kill order if your group uses marks.",
+     "Pull with your gun or thrown weapon, then step back round a corner so casters have to come to you.",
+     "**Thunder Clap** first, then Demoralizing Shout (Wowhead: Thunder Clap is the higher priority).",
+     "**Shield Block, Revenge, Shield Slam** on the kill target, and keep **5 Sunders** on it.",
+     "**Tab** to the others with Revenge, Rend or Sunder so each has threat on you. **Cleave** above 30 Rage.",
+     "**Taunt** anything that runs to the healer. **Mocking Blow** is the backup, **Challenging Shout** the emergency.",
+     "**Shield Bash** dangerous casts.",
+     "**Shield Wall** before a big pull or boss ability, not after."
     ]
+   ],
+   [
+    "p",
+    "**Levelling dungeon build:** if you tank more than you quest, Wowhead, Kargoz and Icy Veins all suggest **Defiance** (more threat). Take it in place of Improved Bloodrage."
    ],
    [
     "h",
@@ -4109,6 +4456,34 @@ const REF = [
      [
       "RankedBoost: Warrior levelling gear (shields)",
       "https://rankedboost.com/world-of-warcraft/forever/leveling-gear/warrior/"
+     ],
+     [
+      "Wowhead: Protection Warrior levelling (Forever)",
+      "https://www.wowhead.com/forever/guide/classes/warrior/protection/tank-leveling-tips"
+     ],
+     [
+      "Wowhead: Protection Warrior rotation and cooldowns",
+      "https://www.wowhead.com/forever/guide/classes/warrior/protection/rotation-cooldowns-pve-tank"
+     ],
+     [
+      "Wowhead: Protection Warrior talent builds",
+      "https://www.wowhead.com/forever/guide/classes/warrior/protection/talent-builds-pve-tank"
+     ],
+     [
+      "Wowhead: Protection Warrior enchants and consumables",
+      "https://www.wowhead.com/forever/guide/classes/warrior/protection/enchants-consumables-pve-tank"
+     ],
+     [
+      "Conquest Capped: Warrior levelling (Protection order, gear)",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-warrior-leveling/"
+     ],
+     [
+      "RankedBoost: Protection levelling build and gear",
+      "https://rankedboost.com/world-of-warcraft/forever/build/warrior/protection-leveling/"
+     ],
+     [
+      "GameLeap: 1 December hotfixes (Stamina, enemy damage)",
+      "https://www.gameleap.com/articles/wow-forever-hotfixes-stamina-buff-and-enemy-damage-increase"
      ]
     ]
    ],
@@ -4367,7 +4742,7 @@ const FOLLOW=[
  [/Apprentice Riding/,'Mount up','Put your mount on a spare button (the unbound D-pad works) and ride everywhere you are not fighting.'],
  [/^Talent: Respec to Protection/,'Switch to Protection','Unlearn talents at a Warrior trainer, spend the 33 points from **Playing Protection**, equip a shield, and stay in **Defensive Stance**.'],
  [/Scarlet Monastery: not in/,'Did Ravager drop?','If **Ravager** dropped from Herod, keep it for a damage spec later. Kargoz rates it highly for Arms. You stay **Protection** for levelling.'],
- [/Maraudon/,'Thrash Blade','If you got **Thrash Blade**, put it in your **main hand** if its DPS is higher. Its extra-attack chance is excellent for Fury.'],
+ [/Maraudon/,'Thrash Blade','If you got **Thrash Blade**, put it in your **main hand** if its DPS is higher. Kargoz rates it the best levelling one-hander for Protection too.'],
  [/Legacy point/,'Spend your Legacy point','Press **Y**. Take **Thrill of Adventure** if you play a lot, or **Well Rested** if you play in short sessions (Wowhead).'],
  [/Professions: \*\*Journeyman|Professions: Journeyman/,'Professions','Train each profession’s new rank **before** you hit its cap, or crafts at the cap are wasted. Routes are in **Professions step by step**.'],
  [/Onyxia attunement/,'Long chain','The Onyxia chain needs groups for elite quests and several dungeons. Add the steps to your list as you go, and bring fire resistance gear.']
