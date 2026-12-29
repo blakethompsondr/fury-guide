@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fury Guide">
+<meta name="apple-mobile-web-app-title" content="WoW Guide">
 <meta name="theme-color" content="#0d0b09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cinzel+Decorative:wght@700&family=Alegreya:wght@400;500;700&display=swap">
@@ -125,7 +125,9 @@ strong{color:var(--gold)}
 .btn.ghost{color:var(--gold);border:2px solid var(--gold-lo);background:linear-gradient(180deg,var(--raised),var(--surface))}
 .btn.danger{background:var(--warn-bg);color:var(--warn);border:2px solid var(--warn)}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn.switch{display:block;text-decoration:none;margin-top:8px}
+.cls-tabs{display:flex;flex:none;border:1px solid var(--gold-lo);border-radius:999px;overflow:hidden;margin-left:auto}
+.cls-tabs a{padding:6px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--gold-hi)}
+.cls-tabs a.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#2a1a05}
 
 /* quest log rows */
 .list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -259,10 +261,12 @@ details .tbl{border:0;border-radius:0;background:transparent;box-shadow:none}
   <div class="ab-in">
     <button type="button" class="icon-btn" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
     <div class="ab-title" id="abTitle">Now</div>
+    <nav class="cls-tabs" aria-label="Class"><a href="./" data-cls="warrior" class="on">Warrior</a><a href="paladin.html" data-cls="paladin">Paladin</a></nav>
     <button type="button" class="lvl-chip" id="lvlChip" aria-label="Change your level"><small>Lv</small><span id="lvlChipNum">1</span></button>
   </div>
 </header>
 <div class="wrap"><main id="app"></main></div>
+<script>(function(){var me=document.querySelector('.cls-tabs .on').dataset.cls;try{var last=localStorage.getItem('guide.last'),nav=sessionStorage.getItem('guide.nav');if(!nav&&last&&last!==me){sessionStorage.setItem('guide.nav','1');location.replace(last==='paladin'?'paladin.html':'./');return;}sessionStorage.setItem('guide.nav','1');localStorage.setItem('guide.last',me);}catch(e){}document.querySelectorAll('.cls-tabs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('guide.last',a.dataset.cls)}catch(e){}});});})();</script>
 
 <nav class="tabbar" aria-label="Main">
   <div class="tb-in">
@@ -4616,7 +4620,7 @@ function nowScreen(){
   const p=progress(st);
   const su=REF.find(r=>r.id==='setup'), sp=su?progress(su):null;
   return '<section class="screen enter">'+
-   '<div class="hero"><svg class="crest" viewBox="0 0 74 84" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset=".5" stop-color="#d9a63e"/><stop offset="1" stop-color="#7a5414"/></linearGradient><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3271a"/><stop offset="1" stop-color="#4a0b05"/></linearGradient></defs><path d="M37 3 L69 13 V40 C69 60 55 74 37 81 C19 74 5 60 5 40 V13 Z" fill="url(#cr)" stroke="url(#cg)" stroke-width="3.5"/><path d="M37 10 L62 18 V40 C62 56 51 67 37 73 C23 67 12 56 12 40 V18 Z" fill="none" stroke="#e2b350" stroke-opacity=".45" stroke-width="1.2"/><g stroke="url(#cg)" stroke-width="3.6" stroke-linecap="round"><path d="M22 22 L52 58"/><path d="M52 22 L22 58"/></g><g fill="url(#cg)"><path d="M17 17 l9 3 -3 3z"/><path d="M57 17 l-9 3 3 3z"/></g><g class="gust" fill="none" stroke="#9fe0f0" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="M18 44 c6 -4 12 4 18 0 s10 -5 14 -1"/><path d="M24 51 c5 -3 9 3 14 0 s8 -3 11 0"/></g></svg><div class="eyebrow">Windshaper Skyborne · Fury · Horde</div><h1>'+esc(st.t)+'</h1><p class="muted" style="margin:0">'+fmt(st.goal)+'</p></div>'+
+   '<div class="hero"><svg class="crest" viewBox="0 0 74 84" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset=".5" stop-color="#d9a63e"/><stop offset="1" stop-color="#7a5414"/></linearGradient><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3271a"/><stop offset="1" stop-color="#4a0b05"/></linearGradient></defs><path d="M37 3 L69 13 V40 C69 60 55 74 37 81 C19 74 5 60 5 40 V13 Z" fill="url(#cr)" stroke="url(#cg)" stroke-width="3.5"/><path d="M37 10 L62 18 V40 C62 56 51 67 37 73 C23 67 12 56 12 40 V18 Z" fill="none" stroke="#e2b350" stroke-opacity=".45" stroke-width="1.2"/><g stroke="url(#cg)" stroke-width="3.6" stroke-linecap="round"><path d="M22 22 L52 58"/><path d="M52 22 L22 58"/></g><g fill="url(#cg)"><path d="M17 17 l9 3 -3 3z"/><path d="M57 17 l-9 3 3 3z"/></g><g class="gust" fill="none" stroke="#9fe0f0" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="M18 44 c6 -4 12 4 18 0 s10 -5 14 -1"/><path d="M24 51 c5 -3 9 3 14 0 s8 -3 11 0"/></g></svg><div class="eyebrow">Windshaper Skyborne · Protection · Horde</div><h1>'+esc(st.t)+'</h1><p class="muted" style="margin:0">'+fmt(st.goal)+'</p></div>'+
    (!store.get('sfw2.howto.hide',false)?'<div class="card" id="howto"><h3>How to use this app</h3><ol class="howto">'+
      '<li><strong>Every level up:</strong> tap <strong>+</strong> below, then do and tick everything in <strong>Do next</strong>. It already includes your talent, trainer and tasks.</li>'+
      '<li><strong>New stage</strong> (10, 20, 30...): open it once and skim its <strong>Gear</strong> and <strong>Fight</strong> tabs.</li>'+
@@ -4643,7 +4647,7 @@ function nowScreen(){
        '<button type="button" class="btn ghost" data-go="'+st.id+'" data-seg="3">Full fight guide and tips</button></div>'; })()+
    (dg.length?'<div class="card"><h3>Dungeons at your level</h3>'+table(['Levels','Dungeon'], dg.map(d=>[rangeLabel(d[1],d[2]), d[0]+(d[4]?' · '+d[4]:'')]))+'</div>':'')+
    '<button type="button" class="btn primary" data-go="upgrades">Quest reward? How to choose</button>'+
-   '<div class="btn-row"><button type="button" class="btn ghost" data-go="profs">Professions</button><button type="button" class="btn ghost" data-go="basics">Warrior basics</button></div><a class="btn ghost switch" href="paladin.html">Switch to Prot Paladin guide</a>'+
+   '<div class="btn-row"><button type="button" class="btn ghost" data-go="profs">Professions</button><button type="button" class="btn ghost" data-go="basics">Warrior basics</button></div>'+
   '</section>';
 }
 function stagesScreen(){

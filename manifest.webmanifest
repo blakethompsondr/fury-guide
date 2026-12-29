@@ -1,7 +1,7 @@
 {
-  "name": "Skyborne Fury Warrior",
-  "short_name": "Fury Guide",
-  "description": "Stage-by-stage WoW Forever Fury Warrior guide",
+  "name": "WoW Forever Guide",
+  "short_name": "WoW Guide",
+  "description": "Stage-by-stage WoW Forever guides: Protection Warrior and Protection Paladin",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
