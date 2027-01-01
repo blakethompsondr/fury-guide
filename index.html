@@ -125,6 +125,9 @@ strong{color:var(--gold)}
 .btn.ghost{color:var(--gold);border:2px solid var(--gold-lo);background:linear-gradient(180deg,var(--raised),var(--surface))}
 .btn.danger{background:var(--warn-bg);color:var(--warn);border:2px solid var(--warn)}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.codebox{position:relative;margin:8px 0 12px}
+.codebox pre{background:rgba(0,0,0,.35);border:1px solid var(--gold-lo);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#f3e6c4;margin:0}
+.codebox .copy{position:absolute;top:6px;right:6px;padding:4px 10px;font-size:11px}
 .cls-tabs{display:flex;flex:none;border:1px solid var(--gold-lo);border-radius:999px;overflow:hidden;margin-left:auto}
 .cls-tabs a{padding:6px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--gold-hi)}
 .cls-tabs a.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#2a1a05}
@@ -266,6 +269,7 @@ details .tbl{border:0;border-radius:0;background:transparent;box-shadow:none}
   </div>
 </header>
 <div class="wrap"><main id="app"></main></div>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.copy');if(!b)return;var t=b.getAttribute('data-copy');try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}catch(x){}});</script>
 <script>(function(){var me=document.querySelector('.cls-tabs .on').dataset.cls;try{var last=localStorage.getItem('guide.last'),nav=sessionStorage.getItem('guide.nav');if(!nav&&last&&last!==me){sessionStorage.setItem('guide.nav','1');location.replace(last==='paladin'?'paladin.html':'./');return;}sessionStorage.setItem('guide.nav','1');localStorage.setItem('guide.last',me);}catch(e){}document.querySelectorAll('.cls-tabs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('guide.last',a.dataset.cls)}catch(e){}});});})();</script>
 
 <nav class="tabbar" aria-label="Main">
@@ -2484,6 +2488,10 @@ const REF = [
      [
       "Search for these too, and tick any that are there: **Pawn**, **GatherLite**, **What’s Training?**, **DialogueUI** (a trial, see step 6). **Spoken** only if its description says it reads quest text aloud.",
       "addons-13"
+     ],
+     [
+      "**Threat meter:** Details (built in) or ThreatClassic2. Method calls it essential for tanks.",
+      "addons-thr"
      ]
     ]
    ],
@@ -2603,12 +2611,12 @@ const REF = [
     [
      [
       "R2 + □",
-      "Shield Slam",
+      "Shield Slam (macro)",
       "Heroic Strike (1)"
      ],
      [
       "R2 + △",
-      "Revenge",
+      "Revenge (Block + Revenge macro)",
       "Bloodthirst (40). Rend until then"
      ],
      [
@@ -2643,7 +2651,7 @@ const REF = [
      ],
      [
       "L2 + □",
-      "Sunder Armor",
+      "Sunder Armor (macro)",
       "Bloodrage (10)"
      ],
      [
@@ -2678,7 +2686,7 @@ const REF = [
      ],
      [
       "L2 + left",
-      "Taunt",
+      "Taunt (Taunt + Sunder macro)",
       "Intercept (30)"
      ],
      [
@@ -2745,7 +2753,7 @@ const REF = [
    ],
    [
     "p",
-    "**Left off the Protection bar:** Berserker Stance, Berserker Rage, Recklessness, Intercept, Hamstring, Mocking Blow, Disarm, Execute, Overpower and Pummel. Cast them from the spellbook the rare times you need them. **Why this layout:** every guide puts Shield Block, Revenge, Shield Slam and Thunder Clap at the top of the priority list, so they get the easiest four buttons. Heroic Strike sits next to them because you press it whenever Rage is above 30. Your emergencies (Shield Wall, Last Stand) sit together on the hardest layer, so you never hit them by accident."
+    "**Left off the Protection bar:** Berserker Stance, Berserker Rage, Recklessness, Intercept, Hamstring, Mocking Blow, Disarm, Execute, Overpower and Pummel. Cast them from the spellbook the rare times you need them. **Why this layout:** every guide puts Shield Block, Revenge, Shield Slam and Thunder Clap at the top of the priority list, so they get the easiest four buttons. Heroic Strike sits next to them because you press it whenever Rage is above 30. Your emergencies (Shield Wall, Last Stand) sit together on the hardest layer, so you never hit them by accident. Four slots carry macros: see **Macros** in Look up."
    ],
    [
     "p",
@@ -3175,6 +3183,10 @@ const REF = [
     ]
    ],
    [
+    "note",
+    "Four macros make this easier on a controller: see **Macros** in Look up."
+   ],
+   [
     "h",
     "Stances"
    ],
@@ -3333,6 +3345,152 @@ const REF = [
   ]
  },
  {
+  "id": "macros",
+  "t": "Macros",
+  "s": "Four macros that make Protection easier on a controller",
+  "when": "Once, on your laptop with a keyboard. They then work on the TV too",
+  "b": [
+   [
+    "p",
+    "Macros let one button do more. These four are the ones the Forever guides agree on, with the keyboard-only parts left out: no mouseover and no Shift or Ctrl, because your triggers already act as layers and there is no mouse cursor on the TV."
+   ],
+   [
+    "h",
+    "How to make them (laptop, once)"
+   ],
+   [
+    "ol",
+    [
+     "Log in on your laptop through GeForce Now with the keyboard and mouse.",
+     "Type **/macro** in chat and press Enter.",
+     "Choose the **character-specific** tab (it says your character’s name), then **New**.",
+     "Type the name, pick the **question mark** icon (the game then shows the right icon by itself), and paste the text below exactly.",
+     "Drag the macro onto the action button that holds the plain ability now, while in **Defensive Stance**. It lands on the same controller button.",
+     "Macros are saved to your character on Blizzard’s servers, so they are there on the TV too."
+    ]
+   ],
+   [
+    "h",
+    "1. Block + Revenge, on R2 + △"
+   ],
+   [
+    "code",
+    "#showtooltip Revenge\n/startattack\n/cast Shield Block\n/cast Revenge"
+   ],
+   [
+    "p",
+    "Each press uses whichever is ready: Shield Block, then Revenge when it lights up. Conquest Capped, RankedBoost, noobtoboss and Cliptis all list this one. **Keep plain Shield Block on R2 + ✕** as well: Conquest Capped warns the macro can spend Shield Block too early, so on bosses time Shield Block yourself. If Rage is low, RankedBoost notes each press spends 10 Rage on Shield Block first."
+   ],
+   [
+    "h",
+    "2. Shield Slam + auto attack, on R2 + □"
+   ],
+   [
+    "code",
+    "#showtooltip\n/startattack\n/cast Shield Slam"
+   ],
+   [
+    "p",
+    "Method and Conquest Capped call the start-attack macro essential: if an ability fails for lack of Rage, your swings still start, and swings are where Rage comes from."
+   ],
+   [
+    "h",
+    "3. Sunder Armor + auto attack, on L2 + □"
+   ],
+   [
+    "code",
+    "#showtooltip\n/startattack\n/cast Sunder Armor"
+   ],
+   [
+    "p",
+    "The same idea for your filler. Conquest Capped’s example uses Sunder Armor."
+   ],
+   [
+    "h",
+    "4. Taunt + Sunder, on L2 + left"
+   ],
+   [
+    "code",
+    "#showtooltip Taunt\n/cast [stance:2,@target,harm,nodead] Taunt\n/cast [@target,harm,nodead] Sunder Armor"
+   ],
+   [
+    "p",
+    "From RankedBoost: taunts the target and adds a Sunder on the same press, so the enemy stays on you after the taunt wears off. Only press it on something that is **not** attacking you: Taunt does nothing then and its cooldown is wasted."
+   ],
+   [
+    "warn",
+    "**Don’t** put Shield Slam and Revenge in one /castsequence macro (Conquest Capped): it waits on Revenge until you block, dodge or parry, so Shield Slam never fires. Keep them on separate buttons, as above."
+   ],
+   [
+    "note",
+    "**Charge and Vanguard:** if you ever make a macro with Charge in it, Shift-click Charge from your spellbook into the macro instead of typing it. Vanguard adds a hidden rank of Charge, and a typed name may not work in Defensive Stance (Method, Conquest Capped). The plain Charge button needs no fix."
+   ],
+   [
+    "check",
+    "macros",
+    [
+     [
+      "Block + Revenge macro made and placed on R2 + △",
+      "mac-01"
+     ],
+     [
+      "Shield Slam macro on R2 + □",
+      "mac-02"
+     ],
+     [
+      "Sunder macro on L2 + □",
+      "mac-03"
+     ],
+     [
+      "Taunt + Sunder macro on L2 + left",
+      "mac-04"
+     ],
+     [
+      "Plain Shield Block still on R2 + ✕",
+      "mac-05"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Also worth adding"
+   ],
+   [
+    "p",
+    "Method calls a **threat meter** essential for tanks: it is built into damage meters like **Details**, or standalone as **ThreatClassic2**. It shows who is about to pull an enemy off you."
+   ],
+   [
+    "h",
+    "Sources"
+   ],
+   [
+    "links",
+    [
+     [
+      "Method: Protection Warrior interface, addons and macros",
+      "https://www.method.gg/wow-forever/class-guides/protection-warrior/interface-addons-and-macros"
+     ],
+     [
+      "Conquest Capped: Protection Warrior rotation and macros",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-protection-warrior-rotation/"
+     ],
+     [
+      "RankedBoost: Prot Warrior macros",
+      "https://rankedboost.com/world-of-warcraft/forever/macros/warrior/protection/"
+     ],
+     [
+      "noobtoboss: Warrior macros for Charge, Taunt and Revenge",
+      "https://noobtoboss.com/wow-forever-warrior-macros/"
+     ],
+     [
+      "Cliptis (Mobalytics): Warrior levelling guide",
+      "https://mobalytics.gg/wow-forever/classes/cliptis-warrior-leveling-guide"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
   "id": "protkb",
   "t": "Protection research",
   "s": "Where the guides agree, where they differ, and what this app chose",
@@ -3354,7 +3512,8 @@ const REF = [
      "**Levelling stats.** Weapon DPS first everywhere. Strength vs Stamina split. **App:** Stamina and Strength equal, Stamina on close calls (1 December buff).",
      "**Pull size.** No guide gives a number. **App:** Start at 2 or 3.",
      "**Casters.** All: the weak spot. **App:** Corner pulls, Shield Bash, kill first.",
-     "**Controller layout.** No guide publishes one. **App:** Claude’s, from the agreed rotation order."
+     "**Controller layout.** No guide publishes one. **App:** Claude’s, from the agreed rotation order.",
+     "**Macros.** Block + Revenge on one key in most guides; start-attack macros (Method, Conquest Capped). **App:** four macros, no mouseover or modifier versions for the controller."
     ]
    ],
    [
@@ -4545,6 +4704,7 @@ function refBlocks(ch, bl){
     if(k==='p') return '<p>'+fmt(b[1])+'</p>';
     if(k==='h') return '<h3>'+fmt(b[1])+'</h3>';
     if(k==='note') return '<div class="note">'+fmt(b[1])+'</div>';
+    if(k==='code') return '<div class="codebox"><pre>'+esc(b[1])+'</pre><button type="button" class="btn ghost copy" data-copy="'+esc(b[1])+'">Copy</button></div>';
     if(k==='warn') return '<div class="warn">'+fmt(b[1])+'</div>';
     if(k==='ul') return '<ul>'+b[1].map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>';
     if(k==='ol') return '<ol>'+b[1].map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ol>';

@@ -125,6 +125,9 @@ strong{color:var(--gold)}
 .btn.ghost{color:var(--gold);border:2px solid var(--gold-lo);background:linear-gradient(180deg,var(--raised),var(--surface))}
 .btn.danger{background:var(--warn-bg);color:var(--warn);border:2px solid var(--warn)}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.codebox{position:relative;margin:8px 0 12px}
+.codebox pre{background:rgba(0,0,0,.35);border:1px solid var(--gold-lo);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#f3e6c4;margin:0}
+.codebox .copy{position:absolute;top:6px;right:6px;padding:4px 10px;font-size:11px}
 .cls-tabs{display:flex;flex:none;border:1px solid var(--gold-lo);border-radius:999px;overflow:hidden;margin-left:auto}
 .cls-tabs a{padding:6px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--gold-hi)}
 .cls-tabs a.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#2a1a05}
@@ -266,6 +269,7 @@ details .tbl{border:0;border-radius:0;background:transparent;box-shadow:none}
   </div>
 </header>
 <div class="wrap"><main id="app"></main></div>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.copy');if(!b)return;var t=b.getAttribute('data-copy');try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}catch(x){}});</script>
 <script>(function(){var me=document.querySelector('.cls-tabs .on').dataset.cls;try{var last=localStorage.getItem('guide.last'),nav=sessionStorage.getItem('guide.nav');if(!nav&&last&&last!==me){sessionStorage.setItem('guide.nav','1');location.replace(last==='paladin'?'paladin.html':'./');return;}sessionStorage.setItem('guide.nav','1');localStorage.setItem('guide.last',me);}catch(e){}document.querySelectorAll('.cls-tabs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('guide.last',a.dataset.cls)}catch(e){}});});})();</script>
 
 <nav class="tabbar" aria-label="Main">
@@ -3606,6 +3610,7 @@ function refBlocks(ch, bl){
     if(k==='p') return '<p>'+fmt(b[1])+'</p>';
     if(k==='h') return '<h3>'+fmt(b[1])+'</h3>';
     if(k==='note') return '<div class="note">'+fmt(b[1])+'</div>';
+    if(k==='code') return '<div class="codebox"><pre>'+esc(b[1])+'</pre><button type="button" class="btn ghost copy" data-copy="'+esc(b[1])+'">Copy</button></div>';
     if(k==='warn') return '<div class="warn">'+fmt(b[1])+'</div>';
     if(k==='ul') return '<ul>'+b[1].map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>';
     if(k==='ol') return '<ol>'+b[1].map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ol>';
